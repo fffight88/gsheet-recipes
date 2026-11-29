@@ -46,6 +46,9 @@ collections:
     output: true
     permalink: /log/:name/
 defaults:
+  - scope: { path: "google514db8b168b5ffd1.html" }   # Search Console verification file: keep it, but not in the sitemap
+    values:
+      sitemap: false
   - scope: { path: "", type: log }
     values:
       layout: single
