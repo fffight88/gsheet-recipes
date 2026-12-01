@@ -28,6 +28,15 @@
     });
     return c;
   }
-  root.buildBookingCode = buildBookingCode;
-  if (typeof module !== 'undefined' && module.exports) module.exports = { buildBookingCode: buildBookingCode };
+  function buildReminderCode(template, cfg) { // 4편 전날 알림 코드에 값을 넣는다 (안내 문구는 여러 줄 가능)
+    var c = template, hour = parseInt(cfg.hour, 10);
+    if (!(hour >= 0 && hour <= 23)) throw new Error('알림 시각은 0~23 사이 숫자여야 해요');
+    c = setStr(c, 'REMIND_CONFIG', 'SHOP_NAME', cfg.shopName);
+    c = setStr(c, 'REMIND_CONFIG', 'BOOKING_SHEET', cfg.sheetName || '예약목록');
+    c = c.replace(/(const REMIND_CONFIG = \{[\s\S]*?\bHOUR:\s*)\d+/, function (m, head) { return head + hour; });
+    var guide = String(cfg.guide || '').split(/\r?\n/).map(q).filter(Boolean).join('\\n');
+    return c.replace(/(const REMIND_CONFIG = \{[\s\S]*?\bGUIDE:\s*)'(?:[^'\\\n]|\\.)*'/, function (m, head) { return head + "'" + guide + "'"; });
+  }
+  root.buildBookingCode = buildBookingCode; root.buildReminderCode = buildReminderCode;
+  if (typeof module !== 'undefined' && module.exports) module.exports = { buildBookingCode: buildBookingCode, buildReminderCode: buildReminderCode };
 })(typeof window !== 'undefined' ? window : globalThis);

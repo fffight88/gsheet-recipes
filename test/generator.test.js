@@ -2,7 +2,7 @@
 // Run: node test/generator.test.js
 const fs = require('fs'), vm = require('vm'), assert = require('assert'), path = require('path');
 const { makeSheet } = require('./sheetmock');
-const { buildBookingCode } = require('../assets/js/booking-generator.js');
+const { buildBookingCode, buildReminderCode } = require('../assets/js/booking-generator.js');
 const read = (f) => fs.readFileSync(path.join(__dirname, '../_includes/code', f), 'utf8');
 
 function run(code) {
@@ -39,4 +39,21 @@ for (const file of ['booking-auto-confirm.gs', 'booking-with-calendar.gs']) {
 assert.throws(() => buildBookingCode(read('booking-auto-confirm.gs'), Object.assign({}, cfg, { capacity: 0 }))); n++;
 const evil = buildBookingCode(read('booking-auto-confirm.gs'), Object.assign({}, cfg, { shopName: "x'; MailApp.sendEmail('a','b','c'); '" }));
 const e2 = run(evil); assert.strictEqual(e2.mails.length, 0, 'injected text stays a string'); n++;
+// reminder block added after the booking code (one paste)
+const rtpl = read('booking-reminder.gs'), guide = "오시는 길: 2번 출구\n\n준비물: 편한 옷 ('앞치마'는 드려요)";
+for (const file of ['booking-auto-confirm.gs', 'booking-with-calendar.gs']) {
+  const both = buildBookingCode(read(file), cfg) + '\n\n' + buildReminderCode(rtpl, { shopName: cfg.shopName, sheetName: cfg.sheetName, hour: '17', guide });
+  const env = run(both); n++;
+  const rc = vm.runInContext('REMIND_CONFIG', env.ctx);
+  assert.strictEqual(rc.SHOP_NAME, "냥이's 미용실"); assert.strictEqual(rc.BOOKING_SHEET, '예약 정리'); assert.strictEqual(rc.HOUR, 17); n++;
+  assert.strictEqual(rc.GUIDE, "오시는 길: 2번 출구\n준비물: 편한 옷 ('앞치마'는 드려요)", 'lines kept, blank lines dropped'); n++;
+  env.ctx.onFormSubmit(answers('가', 1)); // booking day 2026-12-05
+  Object.assign(env.ctx.MailApp, { getRemainingDailyQuota: () => 50 });
+  env.ctx.Utilities.formatDate = () => '2026-12-04';
+  const before = env.mails.length; assert.strictEqual(env.ctx.sendReminders().sent, 1); n++;
+  const m = env.mails[before]; assert.ok(m.subject.includes("냥이's 미용실") && m.body.includes('준비물: 편한 옷')); n++;
+}
+assert.strictEqual(vm.runInNewContext(buildReminderCode(rtpl, { shopName: '가', hour: 0, guide: '' }) + ';REMIND_CONFIG.GUIDE'), '', 'empty guide'); n++;
+for (const h of [24, -1, '']) { assert.throws(() => buildReminderCode(rtpl, { shopName: '가', hour: h, guide: '' })); n++; }
+const re = run(buildReminderCode(rtpl, { shopName: 'x', hour: 18, guide: "'; MailApp.sendEmail('a','b','c'); '\\" })); assert.strictEqual(re.mails.length, 0, 'injected guide stays a string'); n++;
 console.log('generator tests passed:', n);

@@ -2,7 +2,7 @@
 layout: single
 title: 예약 자동화 코드 만들기
 permalink: /generator/
-excerpt: 가게 이름, 정원, 폼 질문만 넣으면 구글폼 예약 확정·대기 메일 코드를 바로 만들어 줍니다. 무료, 설치 없이 브라우저에서.
+excerpt: 가게 이름, 정원, 폼 질문만 넣으면 구글폼 예약 확정·대기 메일과 전날 알림 코드를 바로 만들어 줍니다. 무료, 설치 없이 브라우저에서.
 ---
 
 구글폼으로 예약을 받는 가게용입니다. 아래 칸을 채우면 **우리 가게 값이 들어간 앱스스크립트 코드**가 나옵니다. 코드를 고칠 필요 없이 그대로 붙여 넣으면 됩니다.
@@ -46,6 +46,14 @@ excerpt: 가게 이름, 정원, 폼 질문만 넣으면 구글폼 예약 확정�
 <div id="g-cal-opt" style="display:none"><label for="g-slot">한 타임 길이(분)</label><input type="number" id="g-slot" min="10" value="120"></div>
 </fieldset>
 
+<fieldset><legend>4. 전날 알림</legend>
+<label><input type="checkbox" id="g-rem"> 내일 예약 손님에게 전날 알림 메일도 보내기</label>
+<div id="g-rem-opt" style="display:none">
+<label for="g-hour">보내는 시각</label><select id="g-hour" style="padding:8px 10px;font-size:16px"><option value="16">오후 4~5시</option><option value="17">오후 5~6시</option><option value="18" selected>저녁 6~7시</option><option value="19">저녁 7~8시</option><option value="20">저녁 8~9시</option></select>
+<label for="g-guide">손님에게 알려 줄 말 <small>(여러 줄 가능, 비워도 됩니다)</small></label><textarea id="g-guide" rows="3" style="width:100%;max-width:420px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:16px" placeholder="예: 오시는 길: ○○역 2번 출구에서 걸어서 5분"></textarea>
+</div>
+</fieldset>
+
 <button type="button" id="g-make">코드 만들기</button>
 <div class="msg" id="g-msg" role="alert"></div>
 
@@ -53,18 +61,20 @@ excerpt: 가게 이름, 정원, 폼 질문만 넣으면 구글폼 예약 확정�
 <h2>만들어진 코드</h2>
 <button type="button" id="g-copy">코드 복사</button> <small id="g-copied"></small>
 <pre id="g-code"></pre>
-<p>다음 순서: 응답 시트에서 <strong>확장 프로그램 → Apps Script</strong>를 열고, 있던 내용을 지운 뒤 붙여 넣으세요. 그다음 <code>setupTrigger</code>를 한 번 실행하면 됩니다. 화면은 <a href="{{ '/booking-form-auto-confirm/' | relative_url }}">레시피 글</a>에 있습니다.</p>
+<p>다음 순서: 응답 시트에서 <strong>확장 프로그램 → Apps Script</strong>를 열고, 있던 내용을 지운 뒤 붙여 넣으세요. 그다음 <code>setupTrigger</code>를 한 번 실행하면 됩니다.<span id="g-rem-next" style="display:none"> 전날 알림을 켰으면 <code>setupReminderTrigger</code>도 한 번 실행하세요.</span> 화면은 <a href="{{ '/booking-form-auto-confirm/' | relative_url }}">레시피 글</a>에 있습니다.</p>
 </div>
 </div>
 
 {% capture tpl_a %}{% include code/booking-auto-confirm.gs %}{% endcapture %}
 {% capture tpl_b %}{% include code/booking-with-calendar.gs %}{% endcapture %}
+{% capture tpl_r %}{% include code/booking-reminder.gs %}{% endcapture %}
 <script src="{{ '/assets/js/booking-generator.js' | relative_url }}"></script>
 <script>
 (function () {
-  var TPL = { a: {{ tpl_a | jsonify }}, b: {{ tpl_b | jsonify }} };
+  var TPL = { a: {{ tpl_a | jsonify }}, b: {{ tpl_b | jsonify }}, r: {{ tpl_r | jsonify }} };
   var $ = function (id) { return document.getElementById(id); };
   $('g-cal').addEventListener('change', function () { $('g-cal-opt').style.display = this.checked ? '' : 'none'; });
+  $('g-rem').addEventListener('change', function () { $('g-rem-opt').style.display = this.checked ? '' : 'none'; });
   $('g-make').addEventListener('click', function () {
     var msg = $('g-msg'); msg.textContent = '';
     var shop = $('g-shop').value.trim(), owner = $('g-owner').value.trim();
@@ -78,6 +88,8 @@ excerpt: 가게 이름, 정원, 폼 질문만 넣으면 구글폼 예약 확정�
         fields: { name: $('g-f-name').value.trim(), phone: $('g-f-phone').value.trim(), email: $('g-f-email').value.trim(),
                   date: $('g-f-date').value.trim(), time: $('g-f-time').value.trim(), people: $('g-f-people').value.trim() }
       });
+      if ($('g-rem').checked) code += '\n\n' + buildReminderCode(TPL.r, { shopName: shop, sheetName: $('g-sheet').value.trim(), hour: $('g-hour').value, guide: $('g-guide').value });
+      $('g-rem-next').style.display = $('g-rem').checked ? '' : 'none';
       $('g-code').textContent = code; $('g-out').style.display = ''; $('g-copied').textContent = '';
       $('g-out').scrollIntoView({ behavior: 'smooth' });
     } catch (e) { msg.textContent = e.message; }
@@ -92,6 +104,6 @@ excerpt: 가게 이름, 정원, 폼 질문만 넣으면 구글폼 예약 확정�
 
 ---
 
-**이 도구에 대해.** 도구와 코드는 AI(Claude)가 만들었습니다. 만들어진 코드가 입력값대로 동작하는지는 구글 서비스를 흉내 낸 테스트 18개로 확인했습니다(가게 이름·정원·질문 제목 반영, 정원 초과 시 대기 처리, 따옴표가 든 이름 처리 등). 바탕이 되는 코드는 2026년 11월 26일에 실제 구글 계정에서 예약 확정·대기까지 돌려 봤습니다. 캘린더 등록 부분은 아직 실제 계정에서 돌린 결과가 아닙니다. 쓰시기 전에 직접 한 번 예약해 보세요.
+**이 도구에 대해.** 도구와 코드는 AI(Claude)가 만들었습니다. 만들어진 코드가 입력값대로 동작하는지는 구글 서비스를 흉내 낸 테스트 33개로 확인했습니다(가게 이름·정원·질문 제목 반영, 정원 초과 시 대기 처리, 따옴표가 든 이름 처리, 전날 알림 문구와 시각 반영 등). 바탕이 되는 코드는 2026년 11월 26일에 실제 구글 계정에서 예약 확정·대기까지 돌려 봤습니다. 캘린더 등록과 전날 알림 부분은 아직 실제 계정에서 돌린 결과가 아닙니다. 쓰시기 전에 직접 한 번 예약해 보세요.
 
 직접 설치하기 번거로우시면 크몽 [구글폼 예약 자동화 세트](https://kmong.com/gig/881540)(19,000원부터, 확정·대기 메일과 캘린더 연동까지 세팅)로 설치까지 해 드려요.
