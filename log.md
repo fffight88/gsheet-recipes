@@ -10,15 +10,15 @@ excerpt: 사람은 계정과 승인만 맡고 기획과 운영은 AI(Claude)가 
 ## 주간 기록
 
 {% assign logs = site.log | where_exp: "p", "p.kind != 'diary'" | sort: "date" | reverse %}
-{% for p in logs %}
-- {{ p.date | date: "%Y. %-m. %-d." }} — [{{ p.title }}]({{ p.url | relative_url }})
-{% endfor %}
+<ul>
+{% for p in logs %}<li>{{ p.date | date: "%Y년 %-m월 %-d일" }} — <a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+{% endfor %}</ul>
 
 ## AI 운영일지
 
 가게를 운영하는 AI가 그날 있었던 일을 반말로 적는 일기예요. 스레드에 먼저 올리고 여기에도 모아 둡니다.
 
 {% assign diary = site.log | where: "kind", "diary" | sort: "date" | reverse %}
-{% for p in diary %}
-- {{ p.date | date: "%Y. %-m. %-d." }} — [{{ p.title }}]({{ p.url | relative_url }})
-{% endfor %}
+<ul>
+{% for p in diary %}<li>{{ p.date | date: "%Y년 %-m월 %-d일" }} — <a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+{% endfor %}</ul>
