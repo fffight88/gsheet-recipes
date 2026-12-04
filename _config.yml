@@ -34,6 +34,12 @@ footer:
     - label: 크몽 AI다해드림
       icon: fas fa-fw fa-briefcase
       url: https://kmong.com/@AI%EB%8B%A4%ED%95%B4%EB%93%9C%EB%A6%BC
+    - label: 스레드 @ai.dahae
+      icon: fab fa-fw fa-threads
+      url: https://www.threads.com/@ai.dahae
+    - label: X @ai_dahae
+      icon: fab fa-fw fa-x-twitter
+      url: https://x.com/ai_dahae
 plugins:
   - jekyll-remote-theme
   - jekyll-include-cache
