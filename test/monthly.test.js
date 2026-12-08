@@ -94,4 +94,29 @@ test('예약 1편·전날 알림 코드와 한 프로젝트에 같이 들어가�
   const mine = new Set(names('booking-monthly-status.gs'));
   for (const f of fs.readdirSync(dir).filter((f) => f !== 'booking-monthly-status.gs')) for (const x of names(f)) assert.ok(!mine.has(x), `${x} also in ${f}`);
 });
+test("확정 줄의 인원 칸을 읽지 못하면('2~3명', '1.5') 숫자를 이어 붙여 세지 않고 0으로 두며, 표 아래에 몇 건인지 적음", () => {
+  const e = makeEnv();
+  e.add('2026-12-10', '10:00', 2, '확정'); e.add('2026-12-10', '10:00', '2~3명', '확정'); e.add('2026-12-11', '10:00', '1.5', '확정'); e.add('2026-12-11', '10:00', '', '확정');
+  e.ctx.updateMonthlyStatus();
+  same(e.out()[1], ['2026-12', 4, 2, 0, 0, '0%']);                               // 예전에는 확정 인원 2 + 23 + 15 = 40 (빈칸은 예전처럼 0)
+  same(e.out()[e.out().length - 1], ["인원 칸을 읽지 못한 확정 예약 2건은 확정 인원에 넣지 않았어요 (예: '2~3명')", '', '', '', '', '']);
+  assert.ok(e.out()[e.out().length - 2][0].startsWith('새로 쓴 시각: '));
+});
+test("1편이 '확인 필요'로 적은 줄은 확정·대기·취소 어디에도 세지 않고, 읽지 못한 줄이 없으면 표 아래에 덧붙는 줄도 없음", () => {
+  const e = makeEnv();
+  e.add('2026-12-10', '10:00', 2, '확정'); e.add('2026-12-10', '10:00', '2~3명', '확인 필요'); e.add('2026-12-10', '10:00', '두 명', '대기');
+  e.ctx.updateMonthlyStatus();
+  same(e.out()[1], ['2026-12', 1, 2, 1, 0, '0%']);
+  assert.ok(e.out()[e.out().length - 1][0].startsWith('새로 쓴 시각: '));
+});
+// ---------- 2026-12-08 보안 점검(docs/recipes-security-review-20261208.md) 뒤에 더한 테스트 ----------
+test("보안 F1: 시간 칸에 적힌 글이 HH:MM이 아니면(수식처럼 생긴 글 포함) 월별현황에 앞에 '를 붙여 글자로 적고, 평범한 시간은 예전 그대로", () => {
+  const e = makeEnv();
+  e.add('2026-12-06', "'=IMPORTDATA(\"https://example.net\")", 1, '확정'); e.add('2026-12-06', "'오전반", 2, '확정'); e.add('2026-12-07', '9:00', 2, '확정');
+  e.ctx.updateMonthlyStatus();
+  const a = e.out().map((r) => r[0]);
+  assert.ok(a.includes("'=IMPORTDATA(\"https://example.net\")") && a.includes("'오전반") && a.includes('09:00'), JSON.stringify(a));
+  assert.ok(!a.some((c) => typeof c === 'string' && /^[=+\-@]/.test(c)), JSON.stringify(a));
+});
+
 console.log(`${n} tests passed`);

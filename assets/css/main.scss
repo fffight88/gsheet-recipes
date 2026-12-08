@@ -22,3 +22,9 @@ body, .page__content, .archive__item-title, .page__title { word-break: keep-all;
 .archive__item-excerpt { color: #4b5a52; }
 .page__hero--overlay { background-color: #1f6f4a; }
 .notice--ai { font-size: .9em; }
+.related-recipes { border: 1px solid #d1e7dd; background: #f6fbf8; border-radius: 12px; padding: 4px 22px 10px; margin: 2em 0 1.5em; }
+.related-recipes h2 { margin-top: .8em; font-size: 1.15em; border-bottom: 0; }
+.related-recipes li { margin: .35em 0; }
+.page__content figure.shot { display: block; margin: 1.5em 0; }
+.page__content figure.shot img { width: auto; max-width: 100%; height: auto; border: 1px solid #dfe5e1; border-radius: 8px; }
+.page__content figure.shot figcaption { margin-top: .5em; font-family: inherit; }

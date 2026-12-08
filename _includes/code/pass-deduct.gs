@@ -13,6 +13,7 @@ const PASS_CONFIG = {
   BOOKING_SHEET: '예약목록',          // 1편 코드가 쓰는 시트
   PASS_SHEET: '수강권',               // 수강권 시트 (없으면 자동으로 만듭니다)
   PER_PERSON: false,                  // true면 예약 인원만큼 차감 (가족이 한 수강권을 같이 쓸 때)
+  DEDUCT_STATUS: '확정',              // 이 상태인 지난 예약만 차감합니다. '출석'으로 바꾸면 사장님이 상태를 '출석'으로 고친 줄만 차감해요
 };
 
 const PASS_HEADER = ['이름', '연락처', '이메일', '총 횟수', '사용', '남은 횟수', '만료일', '메모'];
@@ -28,6 +29,7 @@ function deductPasses() {
   const passSheet = passSheet_(ss);
   const today = passToday_();
   const rows = book.getDataRange().getDisplayValues();
+  const got = book.getDataRange().getValues();                      // 접수 시각(첫 열)은 날짜 값으로 읽습니다
   let done = rows[0].indexOf('차감');
   if (done < 0) {
     done = rows[0].filter((h) => h !== '').length;
@@ -38,8 +40,19 @@ function deductPasses() {
 
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i];
-    if (r[PASS_COL.status] !== '확정' || (r[done] || '') !== '') continue;
-    if (passDateKey_(r[PASS_COL.date]) >= today) continue;          // 오늘 이후 수업은 아직
+    if (r[PASS_COL.status] !== (PASS_CONFIG.DEDUCT_STATUS || '확정') || (r[done] || '') !== '') continue;
+    const day = passDateKey_(r[PASS_COL.date]);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) {                         // 날짜를 읽지 못한 줄은 지난 수업인지 알 수 없어 차감하지 않습니다
+      book.getRange(i + 1, done + 1).setValue('확인 필요(날짜를 읽지 못함. 날짜 칸을 고친 뒤 이 칸을 지워 주세요)');
+      handled++;
+      continue;
+    }
+    if (day >= today) continue;                                     // 오늘 이후 수업은 아직
+    if (passLate_(got[i][0], day)) {                                // 수업 날짜가 지난 뒤에 폼으로 들어온 예약은 차감하지 않습니다
+      book.getRange(i + 1, done + 1).setValue('확인 필요(수업 날짜가 지난 뒤에 들어온 예약. 차감하려면 접수 시각 칸과 이 칸을 지워 주세요)');
+      handled++;
+      continue;
+    }
 
     const p = passes.findIndex((x, k) => k > 0 && passPhone_(x[1]) === passPhone_(r[PASS_COL.phone]) && passPhone_(x[1]) !== '');
     let note;
@@ -52,19 +65,28 @@ function deductPasses() {
       const use = PASS_CONFIG.PER_PERSON ? Math.max(1, Number(r[PASS_COL.people] || 1)) : 1;
       if (expired) {
         note = '만료된 수강권';
-        passNotifyOwner_(`${pass[0]}님 수강권이 ${pass[6]}에 만료됐는데 ${r[PASS_COL.date]} 수업에 오셨어요. 재등록 안내가 필요해요.`);
+        if (!passNotifyOwner_(`${pass[0]}님 수강권이 ${pass[6]}에 만료됐는데 ${r[PASS_COL.date]} 수업에 오셨어요. 재등록 안내가 필요해요.`)) note += ', 알림 메일은 보내지 못함';
       } else if (left < use) {
         note = `남은 횟수 부족(${left}회)`;
-        passNotifyOwner_(`${pass[0]}님 남은 횟수가 ${left}회라 ${r[PASS_COL.date]} 수업을 차감하지 못했어요. 재등록 안내가 필요해요.`);
+        if (!passNotifyOwner_(`${pass[0]}님 남은 횟수가 ${left}회라 ${r[PASS_COL.date]} 수업을 차감하지 못했어요. 재등록 안내가 필요해요.`)) note += ', 알림 메일은 보내지 못함';
       } else {
         const used = Number(pass[4] || 0) + use;
         const remain = left - use;
+        note = `${use}회 차감(남은 ${remain}회)`;
+        book.getRange(i + 1, done + 1).setValue(note);              // 차감 표시를 먼저 적습니다. 그래야 메일이 실패해도 다음 날 같은 예약으로 또 차감하지 않습니다
         passSheet.getRange(p + 1, 5).setValue(used);
         passSheet.getRange(p + 1, 6).setValue(remain);
         pass[4] = String(used); pass[5] = String(remain);
-        note = `${use}회 차감(남은 ${remain}회)`;
-        if (pass[2]) MailApp.sendEmail(pass[2], `[${PASS_CONFIG.SHOP_NAME}] 수강권 ${remain}회 남았어요`, passBody_(pass[0], r[PASS_COL.date], use, remain, pass[6]));
-        if (remain === 0) passNotifyOwner_(`${pass[0]}님 수강권을 다 쓰셨어요(${pass[3]}회). 재등록 안내가 필요해요.`);
+        let mailed = true;
+        if (pass[2]) {
+          try {
+            MailApp.sendEmail(pass[2], `[${PASS_CONFIG.SHOP_NAME}] 수강권 ${remain}회 남았어요`, passBody_(pass[0], r[PASS_COL.date], use, remain, pass[6]));
+          } catch (err) {
+            mailed = false;                                         // 하루 한도를 다 썼거나 주소가 잘못된 경우
+          }
+        }
+        if (remain === 0 && !passNotifyOwner_(`${pass[0]}님 수강권을 다 쓰셨어요(${pass[3]}회). 재등록 안내가 필요해요.`)) mailed = false;
+        if (!mailed) note += ', 메일은 보내지 못함';
       }
     }
     book.getRange(i + 1, done + 1).setValue(note);
@@ -98,13 +120,25 @@ function passBody_(name, date, use, remain, until) {
   return msg;
 }
 
+/** 사장님 알림을 보냅니다. 보냈으면 true, 못 보냈으면(하루 한도 등) false. 못 보내도 차감 기록은 그대로 남깁니다. */
 function passNotifyOwner_(text) {
-  MailApp.sendEmail(PASS_CONFIG.OWNER_EMAIL, `[수강권 알림] ${PASS_CONFIG.SHOP_NAME}`, text);
+  try {
+    MailApp.sendEmail(PASS_CONFIG.OWNER_EMAIL, `[수강권 알림] ${PASS_CONFIG.SHOP_NAME}`, text);
+    return true;
+  } catch (err) {
+    return false;
+  }
 }
 
-/** 연락처는 숫자만 남겨 비교합니다 (010-1234-5678 = 01012345678) */
+/** 접수 시각이 수업 날짜보다 뒤(다음 날 이후)면 true. 접수 시각이 비었거나 날짜 값이 아니면(사장님이 손으로 적은 줄) false. */
+function passLate_(received, day) {
+  if (!received || typeof received.getTime !== 'function') return false;
+  return Utilities.formatDate(received, Session.getScriptTimeZone(), 'yyyy-MM-dd') > day;
+}
+
+/** 연락처는 숫자만 남기고 맨 앞 0을 떼어 비교합니다 (010-1234-5678 = 01012345678 = 시트가 숫자로 바꾼 1012345678) */
 function passPhone_(s) {
-  return String(s || '').replace(/[^0-9]/g, '');
+  return String(s || '').replace(/[^0-9]/g, '').replace(/^0+/, '');
 }
 
 /** 오늘 날짜 'YYYY-MM-DD' (스크립트 시간대 기준) */

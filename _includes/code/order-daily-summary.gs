@@ -43,11 +43,16 @@ function summarizeDay_(day, record) {
   const items = {};
   let orders = 0;
   let total = 0;
-  rows.slice(1).forEach((r) => {
+  const unread = []; // 수량 칸을 숫자로 읽지 못해 1개로 센 주문(메일에 따로 적음)
+  rows.slice(1).forEach((r, i) => {
     const t = r[ix.time];
     if (!t || typeof t.getTime !== 'function' || Utilities.formatDate(t, cfg.timeZone, 'yyyy-MM-dd') !== day) return; // 날짜가 아닌 줄은 건너뜀
     const name = String(r[ix.item] === undefined ? '' : r[ix.item]).trim() || '(품목 칸 비어 있음)';
-    const q = summaryQty_(r[ix.qty]);
+    let q = summaryQty_(r[ix.qty]);
+    if (q === null) {
+      unread.push('- ' + (i + 2) + '번째 줄 ' + name + ': ' + (typeof r[ix.qty].getTime === 'function' ? '날짜 값' : "'" + r[ix.qty] + "'"));
+      q = 1;
+    }
     orders += 1;
     total += q;
     items[name] = (items[name] || 0) + q;
@@ -63,19 +68,23 @@ function summarizeDay_(day, record) {
   ];
   if (names.length) lines.push('', '품목별 수량', ...names.map((n) => '- ' + n + ': ' + items[n]));
   else lines.push('', '이날 들어온 주문은 없어요.');
+  if (unread.length) lines.push('', cfg.columns.qty + ' 칸을 숫자로 읽지 못해 1개로 센 주문 ' + unread.length + '건 (응답 시트에서 확인해 주세요)', ...unread);
   lines.push('', "시트의 '" + cfg.summarySheet + "' 탭에 날짜별로 쌓여요.");
   MailApp.sendEmail(to, '[' + cfg.shopName + '] ' + day + ' 주문 ' + orders + '건 집계', lines.join('\n'));
 
   // 날짜 앞의 ' 는 시트가 날짜를 다른 모양으로 바꾸지 않게 글자로 남기는 표시입니다(같은 날 두 번 보내지 않으려고 씁니다).
-  if (record) out.appendRow(["'" + day, orders, total, names.map((n) => n + ' ' + items[n]).join(', '), '보냄']);
-  return { day, orders, total, items };
+  // 품목별 칸도 ' 를 붙여 글자로 적습니다: 손님이 품목 칸에 적은 글이 '='로 시작해도 수식으로 실행되지 않습니다.
+  if (record) out.appendRow(["'" + day, orders, total, names.length ? "'" + names.map((n) => n + ' ' + items[n]).join(', ') : '', unread.length ? '보냄 (수량 확인 ' + unread.length + '건)' : '보냄']);
+  return { day, orders, total, items, unread: unread.length };
 }
 
-// 수량 칸: 숫자면 그대로, "2개"처럼 글자가 섞이면 앞의 숫자, 비어 있거나 숫자가 없으면 1로 셉니다.
+// 수량 칸: 숫자면 그대로, 빈칸은 1, "2개"·"1,200"처럼 '숫자 + 짧은 단위'면 그 숫자.
+// 그 밖의 글("품절(12/9 입고)", "#DIV/0!"), 0 이하, 날짜 값은 글 속의 숫자를 집어 오지 않고 null(1개로 세고 메일에 따로 적음)로 둡니다.
 function summaryQty_(v) {
-  if (typeof v === 'number' && v > 0) return v;
-  const m = String(v === undefined || v === null ? '' : v).match(/\d+(\.\d+)?/);
-  return m && +m[0] > 0 ? +m[0] : 1;
+  if (v === undefined || v === null || (typeof v === 'string' && v.trim() === '')) return 1;
+  const m = typeof v === 'string' ? v.trim().match(/^(-?\d[\d,]*(?:\.\d+)?)\s*[A-Za-z가-힣]{0,4}$/) : null;
+  const n = typeof v === 'number' ? v : m ? +m[1].replace(/,/g, '') : NaN;
+  return n > 0 && isFinite(n) ? n : null;
 }
 
 // 처음 한 번만 실행: 매일 아침 summarizeYesterday가 돌도록 트리거를 하나 만듭니다(여러 번 눌러도 하나만 남아요).

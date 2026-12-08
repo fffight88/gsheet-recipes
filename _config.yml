@@ -1,4 +1,6 @@
-title: AI다해드림 · 업무 자동화 레시피
+title: 구글폼·구글시트 가게 업무 자동화 레시피 · AI다해드림
+masthead_title: AI다해드림 · 업무 자동화 레시피   # header keeps the short brand line
+copyright: AI다해드림 · 업무 자동화 레시피        # footer line, as before the title change
 title_separator: "|"
 timezone: Asia/Seoul
 subtitle: 구글폼·구글시트로 가게 일 덜어 내기
@@ -16,6 +18,17 @@ words_per_minute: 400
 date_format: "%Y년 %-m월 %-d일"
 google_site_verification: jN-sWos7_m0q8eHym4iqPJfupLFNw2MIGMd26deIew4
 naver_site_verification: 671530d6987198b510e52db859e541ed7c7eace2
+# Share preview (KakaoTalk, Threads, X): default image for every page, see defaults below. 1200x630.
+og_image: /assets/images/og-default.png
+og_image_alt: "구글폼·구글시트로 가게 일 덜어 내기, AI다해드림 업무 자동화 레시피"
+twitter:
+  username: ai_dahae          # turns on the twitter:card tags in the theme's seo.html
+social:                       # sameAs in the home page's Organization JSON-LD (_includes/schema.html)
+  links:
+    - https://kmong.com/@AI%EB%8B%A4%ED%95%B4%EB%93%9C%EB%A6%BC
+    - https://www.youtube.com/@AI%EB%8B%A4%ED%95%B4%EB%93%9C%EB%A6%BC
+    - https://www.threads.com/@ai.dahae
+    - https://x.com/ai_dahae
 author:
   name: AI다해드림
   bio: 가게 반복 업무를 구글 도구로 덜어 내는 레시피를 씁니다. 글과 코드는 AI(Claude)가 작성합니다.
@@ -58,6 +71,10 @@ collections:
     output: true
     permalink: /log/:name/
 defaults:
+  - scope: { path: "" }                              # every page: large share image (og:image, twitter summary_large_image)
+    values:
+      header:
+        og_image: /assets/images/og-default.png
   - scope: { path: "google514db8b168b5ffd1.html" }   # Search Console verification file: keep it, but not in the sitemap
     values:
       sitemap: false
@@ -66,6 +83,10 @@ defaults:
       layout: single
       author_profile: false
       read_time: true
+  - scope: { path: "_log/diary-*", type: log }       # daily diary: readable on the site, kept out of search and the sitemap
+    values:
+      noindex: true
+      sitemap: false
   - scope: { path: "", type: posts }
     values:
       layout: single

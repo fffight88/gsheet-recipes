@@ -104,4 +104,24 @@ test('트리거: 매일 18시 서울, 여러 번 눌러도 하나', () => {
 for (const f of ['booking-auto-confirm.gs', 'booking-with-calendar.gs']) test(`${f}·pass-deduct.gs와 같은 프로젝트에 넣어도 이름이 겹치지 않음`, () => {
   const { ctx, mails, add } = makeEnv({ withBooking: f }); add(); ctx.sendReminders(); assert.strictEqual(mails.length, 1);
 });
+// ---------- 2026-12-08 보안 점검(docs/recipes-security-review-20261208.md) 뒤에 더한 테스트 ----------
+test("보안 F2: 메일 칸에 주소가 여러 개거나 주소가 아닌 글이면 보내지 않고 '보내지 못함(메일 주소 확인)'으로 적음", () => {
+  const { ctx, sh, mails, add } = makeEnv();
+  add({ email: 'a@example.org,b@example.org' }); add({ email: 'a@example.org; b@example.org' }); add({ email: '없음' }); add({ name: '이손님', email: 'lee@example.com' });
+  const r = ctx.sendReminders();
+  assert.strictEqual(JSON.stringify(r), JSON.stringify({ sent: 1, failed: 3 }));
+  assert.strictEqual(JSON.stringify(mails.map((m) => m.to)), JSON.stringify(['lee@example.com']));
+  assert.strictEqual(JSON.stringify(sh.rows.slice(1).map((x) => x[8])), JSON.stringify(['보내지 못함(메일 주소 확인)', '보내지 못함(메일 주소 확인)', '보내지 못함(메일 주소 확인)', '보냄']));
+});
+
+test('보안 F2: 알림 메일에 넣는 손님 글은 한 줄 30자까지, 주소처럼 보이는 글은 싣지 않음(평범한 글은 그대로)', () => {
+  const { ctx, mails, add } = makeEnv();
+  add({ name: '당첨 안내 http://example.net/x' }); add({ name: '가'.repeat(80) }); add({ name: '김손님\n둘째 줄' }); add({ name: 'J. Kim', date: "'2026. 12. 5", time: "'오후 2:00" });
+  ctx.sendReminders();
+  assert.ok(mails[0].body.startsWith('고객님, ○○공방입니다.') && !/example\.net/.test(mails[0].body), mails[0].body);
+  assert.ok(mails[1].body.startsWith('고객님, ○○공방입니다.'), mails[1].body);
+  assert.ok(mails[2].body.startsWith('김손님 둘째 줄님, ○○공방입니다.'), mails[2].body);
+  assert.ok(mails[3].body.startsWith('J. Kim님, ○○공방입니다.\n내일 예약을 알려 드려요.\n\n날짜: 2026. 12. 5\n시간: 오후 2:00\n인원: 2명\n'), mails[3].body);
+});
+
 console.log(n + ' tests passed');

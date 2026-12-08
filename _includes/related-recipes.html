@@ -1,0 +1,15 @@
+{%- comment -%}
+  "관련 레시피" link list for pages that do not get the theme's related block (the theme shows it on posts only).
+  Lists every published recipe except the current page, oldest first, which is the order to follow them in.
+  New posts appear here without editing this file.
+{%- endcomment -%}
+{%- assign rr_posts = site.posts | reverse -%}
+<aside class="related-recipes" aria-labelledby="related-recipes-title">
+<h2 id="related-recipes-title">관련 레시피</h2>
+<ul>
+{%- for rr in rr_posts -%}
+{%- if rr.url == page.url or rr.hidden -%}{%- continue -%}{%- endif %}
+<li><a href="{{ rr.url | relative_url }}">{{ rr.title }}</a></li>
+{%- endfor %}
+</ul>
+</aside>

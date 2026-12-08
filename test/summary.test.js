@@ -83,6 +83,31 @@ test('수량 칸: "2개"→2, 빈칸→1, 0이나 글자만→1', () => {
   add('2026-12-01 10:00', '드립백', '2개'); add('2026-12-01 11:00', '드립백', ''); add('2026-12-01 12:00', '드립백', 0); add('2026-12-01 13:00', '드립백', '많이');
   assert.strictEqual(ctx.summarizeYesterday().total, 5);
 });
+test("summaryQty_: 숫자와 '숫자 + 짧은 단위'만 읽고, 글 속의 아무 숫자나 집지 않음(빈칸은 1, 읽지 못하면 null)", () => {
+  const f = makeEnv().ctx.summaryQty_;
+  const day = new Date('2026-12-09T00:00:00+09:00'); // 시트가 '12/9'를 날짜 값으로 바꿔 둔 칸
+  const cases = [[3, 3], ['2개', 2], ['3개', 3], ['1,200', 1200], ['1.5kg', 1.5], ['', 1], [' ', 1], [null, 1],
+    ['#DIV/0!', null], ['#N/A', null], ['품절(12/9 입고)', null], [day, null], ['-2', null], [-2, null], [0, null], ['약 10개', null], ['３개', null], ['１２', null], ['많이', null], ['3~5', null], ['12/9', null], ['2개 주세요', null]];
+  same(cases.map(([v]) => f(v)), cases.map(([, want]) => want));
+});
+test("수량 칸의 오류 값·'품절(12/9 입고)'·날짜 값은 1개로 세고, 메일과 일별집계에 어느 줄인지 알림", () => {
+  const { ctx, sheets, mails, add } = makeEnv();
+  add('2026-12-01 09:00', '드립백', 3); add('2026-12-01 10:00', '드립백', '품절(12/9 입고)'); add('2026-12-01 11:00', '원두 1kg', '#DIV/0!');
+  add('2026-12-01 12:00', '원두 1kg', new Date('2026-12-09T00:00:00+09:00')); add('2026-12-01 13:00', '원두 1kg', '1,200');
+  const r = ctx.summarizeYesterday();
+  assert.strictEqual(r.orders, 5); assert.strictEqual(r.total, 3 + 1 + 1 + 1 + 1200); assert.strictEqual(r.unread, 3);
+  same(r.items, { 드립백: 4, '원두 1kg': 1202 });
+  const body = mails[0].body;
+  assert.ok(body.includes("\n\n수량 칸을 숫자로 읽지 못해 1개로 센 주문 3건 (응답 시트에서 확인해 주세요)\n- 3번째 줄 드립백: '품절(12/9 입고)'\n- 4번째 줄 원두 1kg: '#DIV/0!'\n- 5번째 줄 원두 1kg: 날짜 값\n\n시트의 '일별집계' 탭에"), body);
+  same(sheets['일별집계'].rows[1], ['2026-12-01', 5, 1206, '원두 1kg 1202, 드립백 4', '보냄 (수량 확인 3건)']);
+});
+test('수량을 모두 읽은 날은 메일과 일별집계가 예전과 같은 모양', () => {
+  const { ctx, sheets, mails, add } = makeEnv();
+  add('2026-12-01 09:00', '드립백', '2개'); add('2026-12-01 10:00', '드립백', '');
+  assert.strictEqual(ctx.summarizeYesterday().unread, 0);
+  assert.strictEqual(mails[0].body, "○○상회 2026-12-01 주문을 정리했어요.\n\n주문 2건 · 수량 합계 3\n\n품목별 수량\n- 드립백: 3\n\n시트의 '일별집계' 탭에 날짜별로 쌓여요.");
+  assert.strictEqual(sheets['일별집계'].rows[1][4], '보냄');
+});
 test('품목 칸이 비면 따로 묶어 보여 줌', () => {
   const { ctx, mails, add } = makeEnv();
   add('2026-12-01 10:00', '', 1);
@@ -132,6 +157,16 @@ test('다른 레시피 코드와 함수·상수 이름이 겹치지 않음', () 
   const names = (f) => [...fs.readFileSync(path.join(dir, f), 'utf8').matchAll(/^(?:function|const)\s+([A-Za-z_]+)/gm)].map((m) => m[1]);
   const mine = new Set(names('order-daily-summary.gs'));
   for (const f of fs.readdirSync(dir).filter((f) => f !== 'order-daily-summary.gs')) for (const x of names(f)) assert.ok(!mine.has(x), `${x} also in ${f}`);
+});
+
+// ---------- 2026-12-08 보안 점검(docs/recipes-security-review-20261208.md) 뒤에 더한 테스트 ----------
+test("보안 F1: 품목 칸에 '='로 시작하는 글이 있어도 일별집계의 품목별 칸은 수식이 되지 않음", () => {
+  const e = makeEnv();
+  e.add('2026-12-01 10:00', "'=HYPERLINK(\"https://example.net\",\"눌러 보세요\")&", 9); e.add('2026-12-01 11:00', '원두', 2);
+  e.ctx.summarizeYesterday();
+  const row = e.sheets['일별집계'].rows[1];
+  assert.strictEqual(row[3], '=HYPERLINK("https://example.net","눌러 보세요")& 9, 원두 2');   // 글자 그대로
+  assert.strictEqual(typeof row[3], 'string');
 });
 
 console.log(`${n} tests passed`);

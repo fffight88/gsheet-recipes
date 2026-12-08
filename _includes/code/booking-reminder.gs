@@ -43,6 +43,9 @@ function sendReminders() {
     if (!email) {
       note = '메일 주소 없음';
       failed++;
+    } else if (email.length > 254 || !/^[^\s@,;<>"']+@[^\s@,;<>"']+\.[^\s@,;<>"']+$/.test(email)) {
+      note = '보내지 못함(메일 주소 확인)';                          // 주소는 하나만: 쉼표·세미콜론·빈칸이 있거나 주소 모양이 아니면 보내지 않음
+      failed++;
     } else if (MailApp.getRemainingDailyQuota() < 1) {
       break;                                                     // 오늘 보낼 수 있는 메일을 다 씀: 칸을 비워 둠
     } else {
@@ -70,9 +73,15 @@ function setupReminderTrigger() {
 
 function remindBody_(r) {
   const guide = REMIND_CONFIG.GUIDE ? `\n${REMIND_CONFIG.GUIDE}\n` : '';
-  return `${r[REMIND_COL.name]}님, ${REMIND_CONFIG.SHOP_NAME}입니다.\n내일 예약을 알려 드려요.\n\n` +
-    `날짜: ${r[REMIND_COL.date]}\n시간: ${r[REMIND_COL.time]}\n인원: ${r[REMIND_COL.people]}명\n${guide}\n` +
+  return `${remindText_(r[REMIND_COL.name], '고객')}님, ${REMIND_CONFIG.SHOP_NAME}입니다.\n내일 예약을 알려 드려요.\n\n` +
+    `날짜: ${remindText_(r[REMIND_COL.date], remindDateKey_(r[REMIND_COL.date]))}\n시간: ${remindText_(r[REMIND_COL.time], '')}\n인원: ${remindText_(r[REMIND_COL.people], '')}명\n${guide}\n` +
     '못 오시게 되면 이 메일로 답장 주세요.';
+}
+
+/** 메일에 넣을 시트 글: 줄바꿈·탭은 빈칸으로. 30자를 넘거나 주소처럼 보이는 글(http, www, ://, @)은 싣지 않고 fallback을 씁니다. */
+function remindText_(s, fallback) {
+  const t = String(s === undefined || s === null ? '' : s).replace(/[\r\n\t\u2028\u2029]+/g, ' ').trim();
+  return t.length <= 30 && !/https?:|www\.|:\/\/|@/i.test(t) ? t : fallback;
 }
 
 /** 서울 시각으로 내일 날짜 (YYYY-MM-DD) */

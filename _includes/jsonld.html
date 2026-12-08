@@ -1,0 +1,125 @@
+{%- comment -%}
+  Structured data (JSON-LD) for recipe posts. Included from _includes/head/custom.html.
+  (The home page's Organization / WebSite blocks are in _includes/schema.html.)
+  - BlogPosting + BreadcrumbList, always.
+  - HowTo, when the post has two or more "N단계: ..." h2 headings.
+  - FAQPage, when the post has a "자주 막히는 곳" (or "자주 묻는 …") h2 followed by a list
+    whose items start with a bold sentence: "- **질문.** 답".
+  HowTo and FAQPage are read from the rendered post, so the markup always says what the page shows.
+  A post that does not follow the heading pattern simply gets no HowTo / FAQPage block.
+  Switch one off for a post with front matter `jsonld_howto: false` or `jsonld_faq: false`.
+{%- endcomment -%}
+{%- if page.collection == 'posts' -%}
+{%- assign ld_url = page.url | absolute_url -%}
+{%- assign ld_title = page.title | markdownify | strip_html | normalize_whitespace | strip | replace: '&amp;', '&' -%}
+{%- assign ld_desc = page.description | default: page.excerpt | markdownify | strip_html | normalize_whitespace | strip | replace: '&amp;', '&' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": {{ ld_url | jsonify }} },
+  "headline": {{ ld_title | jsonify }},
+  "description": {{ ld_desc | jsonify }},
+  "inLanguage": {{ site.locale | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+  {%- assign ld_image = page.header.og_image | default: site.og_image -%}
+  {%- if ld_image %}
+  "image": {{ ld_image | absolute_url | jsonify }},
+  {%- endif %}
+  "author": { "@type": "Organization", "name": {{ site.name | jsonify }}, "url": {{ '/about/' | absolute_url | jsonify }} },
+  "publisher": { "@type": "Organization", "name": {{ site.name | jsonify }}, "url": {{ '/' | absolute_url | jsonify }} }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": {{ site.title | jsonify }}, "item": {{ '/' | absolute_url | jsonify }} },
+    { "@type": "ListItem", "position": 2, "name": {{ ld_title | jsonify }}, "item": {{ ld_url | jsonify }} }
+  ]
+}
+</script>
+{%- assign ld_sections = page.content | split: '<h2' -%}
+{%- assign ld_step_count = 0 -%}
+{%- assign ld_faq_count = 0 -%}
+{%- capture ld_steps -%}
+  {%- for ld_sec in ld_sections -%}
+    {%- if forloop.first -%}{%- continue -%}{%- endif -%}
+    {%- assign ld_parts = ld_sec | split: '</h2>' -%}
+    {%- if ld_parts.size < 2 -%}{%- continue -%}{%- endif -%}
+    {%- assign ld_head = ld_parts.first | prepend: '<h2' | strip_html | normalize_whitespace | strip -%}
+    {%- assign ld_num = ld_head | split: '단계' | first | strip -%}
+    {%- assign ld_num_int = ld_num | plus: 0 -%}
+    {%- assign ld_expect = ld_num_int | append: '단계' -%}
+    {%- assign ld_start = ld_head | slice: 0, ld_expect.size -%}
+    {%- if ld_num_int < 1 or ld_start != ld_expect -%}{%- continue -%}{%- endif -%}
+    {%- assign ld_name = ld_head | remove_first: ld_expect | strip | remove_first: ':' | strip -%}
+    {%- assign ld_id = ld_parts.first | split: 'id="' | last | split: '"' | first -%}
+    {%- assign ld_body = ld_sec | remove_first: ld_parts.first | remove_first: '</h2>' -%}
+    {%- comment -%} drop highlighted code blocks: the full script is not part of a step's text {%- endcomment -%}
+    {%- assign ld_chunks = ld_body | split: '<div class="language-' -%}
+    {%- assign ld_text = '' -%}
+    {%- for ld_chunk in ld_chunks -%}
+      {%- if forloop.first -%}
+        {%- assign ld_text = ld_chunk -%}
+      {%- else -%}
+        {%- assign ld_tail = ld_chunk | split: '</pre></div></div>' -%}
+        {%- if ld_tail.size > 1 -%}{%- assign ld_text = ld_text | append: ' ' | append: ld_tail.last -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- assign ld_text = ld_text | strip_html | normalize_whitespace | strip | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&amp;', '&' -%}
+    {%- if ld_name == '' or ld_text == '' -%}{%- continue -%}{%- endif -%}
+    {%- if ld_step_count > 0 -%},{%- endif -%}
+    {%- assign ld_step_count = ld_step_count | plus: 1 %}
+    { "@type": "HowToStep", "position": {{ ld_step_count }}, "name": {{ ld_name | jsonify }}, "text": {{ ld_text | jsonify }}, "url": {{ ld_url | append: '#' | append: ld_id | jsonify }} }
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture ld_faqs -%}
+  {%- for ld_sec in ld_sections -%}
+    {%- if forloop.first -%}{%- continue -%}{%- endif -%}
+    {%- assign ld_parts = ld_sec | split: '</h2>' -%}
+    {%- if ld_parts.size < 2 -%}{%- continue -%}{%- endif -%}
+    {%- assign ld_head = ld_parts.first | prepend: '<h2' | strip_html | normalize_whitespace | strip -%}
+    {%- unless ld_head contains '자주 막히는' or ld_head contains '자주 묻는' -%}{%- continue -%}{%- endunless -%}
+    {%- assign ld_items = ld_sec | remove_first: ld_parts.first | split: '<li>' -%}
+    {%- for ld_item in ld_items -%}
+      {%- if forloop.first -%}{%- continue -%}{%- endif -%}
+      {%- assign ld_li = ld_item | split: '</li>' | first -%}
+      {%- assign ld_qa = ld_li | split: '</strong>' -%}
+      {%- if ld_qa.size < 2 -%}{%- continue -%}{%- endif -%}
+      {%- assign ld_q = ld_qa.first | strip_html | normalize_whitespace | strip | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&amp;', '&' -%}
+      {%- assign ld_a = ld_li | remove_first: ld_qa.first | remove_first: '</strong>' | strip_html | normalize_whitespace | strip | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&amp;', '&' -%}
+      {%- if ld_q == '' or ld_a == '' -%}{%- continue -%}{%- endif -%}
+      {%- if ld_faq_count > 0 -%},{%- endif -%}
+      {%- assign ld_faq_count = ld_faq_count | plus: 1 %}
+    { "@type": "Question", "name": {{ ld_q | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ ld_a | jsonify }} } }
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if ld_step_count > 1 and page.jsonld_howto != false %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": {{ ld_title | jsonify }},
+  "description": {{ ld_desc | jsonify }},
+  "inLanguage": {{ site.locale | jsonify }},
+  "step": [{{ ld_steps | replace: '</', '<\/' }}
+  ]
+}
+</script>
+{%- endif -%}
+{%- if ld_faq_count > 0 and page.jsonld_faq != false %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": {{ site.locale | jsonify }},
+  "mainEntity": [{{ ld_faqs | replace: '</', '<\/' }}
+  ]
+}
+</script>
+{%- endif -%}
+{%- endif -%}

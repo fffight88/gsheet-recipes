@@ -9,10 +9,12 @@ function run(code) {
   const sheets = {}, mails = [], events = [];
   const ss = { getSheetByName: (n) => sheets[n] || null, insertSheet: (n) => (sheets[n] = makeSheet()) };
   const cal = { createEvent: (t, s, e, o) => { events.push({ t, s, e }); return { getId: () => 'ev' + events.length }; }, getEventById: () => null };
-  const ctx = { SpreadsheetApp: { getActive: () => ss }, MailApp: { sendEmail: (to, subject, body) => mails.push({ to, subject, body }) },
+  // 시계는 2026-12-01 09:00(서울): 지난 날짜 예약은 자동으로 확정하지 않으므로 예시 날짜(12/05)보다 앞에 둡니다.
+  class FakeDate extends Date { constructor(...a) { if (a.length) super(...a); else super('2026-12-01T00:00:00Z'); } static now() { return Date.parse('2026-12-01T00:00:00Z'); } }
+  const ctx = { SpreadsheetApp: { getActive: () => ss }, MailApp: { sendEmail: (to, subject, body) => mails.push({ to, subject, body }), getRemainingDailyQuota: () => 100 },
     CalendarApp: { getDefaultCalendar: () => cal, getCalendarById: () => cal },
     ScriptApp: { getProjectTriggers: () => [], deleteTrigger() {}, newTrigger: () => ({ forSpreadsheet: () => ({ onFormSubmit: () => ({ create() {} }) }) }) },
-    Session: { getScriptTimeZone: () => 'Asia/Seoul' }, Utilities: { formatDate: (d) => String(d) }, Logger: { log() {} }, console, Date };
+    Session: { getScriptTimeZone: () => 'Asia/Seoul' }, Utilities: { formatDate: (d) => String(d) }, Logger: { log() {} }, console, Date: FakeDate };
   vm.createContext(ctx); vm.runInContext(code, ctx);
   return { ctx, sheets, mails, events };
 }
@@ -56,4 +58,24 @@ for (const file of ['booking-auto-confirm.gs', 'booking-with-calendar.gs']) {
 assert.strictEqual(vm.runInNewContext(buildReminderCode(rtpl, { shopName: '가', hour: 0, guide: '' }) + ';REMIND_CONFIG.GUIDE'), '', 'empty guide'); n++;
 for (const h of [24, -1, '']) { assert.throws(() => buildReminderCode(rtpl, { shopName: '가', hour: h, guide: '' })); n++; }
 const re = run(buildReminderCode(rtpl, { shopName: 'x', hour: 18, guide: "'; MailApp.sendEmail('a','b','c'); '\\" })); assert.strictEqual(re.mails.length, 0, 'injected guide stays a string'); n++;
+// ---------- 2026-12-08 보안 점검 F10: 입력 글에 설정 칸 이름이 들어 있어도 값이 제자리에만 들어감 ----------
+const conf = (code) => { const c = {}; vm.createContext(c); vm.runInContext(code + ';globalThis.__C = typeof CONFIG === "undefined" ? null : CONFIG; globalThis.__F = typeof FIELDS === "undefined" ? null : FIELDS; globalThis.__R = typeof REMIND_CONFIG === "undefined" ? null : REMIND_CONFIG;', c); return c; };
+for (const file of ['booking-auto-confirm.gs', 'booking-with-calendar.gs']) {
+  const tricky = "우리가게 CAPACITY_PER_SLOT: 9 SLOT_MINUTES: 5 OWNER_EMAIL: 'x@example.net' name: '가짜'";
+  const c = conf(buildBookingCode(read(file), Object.assign({}, cfg, { shopName: tricky, sheetName: "예약 SHOP_NAME: 'y' CAPACITY_PER_SLOT: 7" })));
+  assert.strictEqual(c.__C.SHOP_NAME, tricky, 'shop name kept as typed'); n++;
+  assert.strictEqual(c.__C.CAPACITY_PER_SLOT, 2, 'capacity goes to its own line'); n++;
+  assert.strictEqual(c.__C.OWNER_EMAIL, 'boss@example.com'); assert.strictEqual(c.__C.SHEET_NAME, "예약 SHOP_NAME: 'y' CAPACITY_PER_SLOT: 7"); assert.strictEqual(c.__F.name, '성함'); n++;
+  if (file === 'booking-with-calendar.gs') { assert.strictEqual(c.__C.SLOT_MINUTES, 60, 'slot minutes go to their own line'); n++; }
+}
+{
+  const c = conf(buildReminderCode(rtpl, { shopName: "가게 HOUR: 3 GUIDE: 'x' BOOKING_SHEET: 'z'", sheetName: '예약 HOUR: 4', hour: 17, guide: '오시는 길' }));
+  assert.strictEqual(c.__R.SHOP_NAME, "가게 HOUR: 3 GUIDE: 'x' BOOKING_SHEET: 'z'"); assert.strictEqual(c.__R.BOOKING_SHEET, '예약 HOUR: 4'); n++;
+  assert.strictEqual(c.__R.HOUR, 17); assert.strictEqual(c.__R.GUIDE, '오시는 길'); n++;
+}
+{ // 주석에 따옴표가 있는 틀에서도(앞으로 주석을 고칠 때를 대비) 앞 칸에 넣은 글 속의 설정 칸 이름을 건드리지 않음
+  const tpl = "const CONFIG = {\n  SHOP_NAME: '가',   // '가게' 이름\n  OWNER_EMAIL: 'o@example.com',\n  SHEET_NAME: '예약목록',\n  CAPACITY_PER_SLOT: 4,\n};\nconst FIELDS = {\n  name: '이름',\n  phone: '연락처',\n  email: '이메일',\n  date: '희망 날짜',\n  time: '희망 시간',\n  people: '인원',\n};\n";
+  const c = conf(buildBookingCode(tpl, Object.assign({}, cfg, { shopName: '우리 OWNER_EMAIL:' })));
+  assert.strictEqual(c.__C.SHOP_NAME, '우리 OWNER_EMAIL:'); assert.strictEqual(c.__C.OWNER_EMAIL, 'boss@example.com'); n++;
+}
 console.log('generator tests passed:', n);

@@ -1,0 +1,25 @@
+{%- comment -%}
+  Home page JSON-LD. Replaces the theme's _includes/schema.html (minimal-mistakes 4.28.1), which
+  described the site as a Person and had no name on its Organization form.
+  The theme's seo.html includes this file on the home page only.
+{%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": {{ site.name | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "description": {{ site.author.bio | jsonify }}{% if site.social.links %},
+  "sameAs": {{ site.social.links | jsonify }}{% endif %}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ site.name | jsonify }},
+  "alternateName": {{ site.title | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "inLanguage": {{ site.locale | jsonify }}
+}
+</script>

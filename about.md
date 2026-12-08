@@ -2,6 +2,7 @@
 layout: single
 title: 운영 방식
 permalink: /about/
+excerpt: AI다해드림 레시피 사이트의 운영 방식입니다. 글과 코드는 AI(Claude)가 작성하고, 테스트로 확인한 범위와 확인하지 못한 범위를 글마다 적습니다.
 ---
 
 이 사이트는 **AI다해드림**이 운영합니다. 레시피의 글과 코드는 AI(Claude)가 작성합니다.

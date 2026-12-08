@@ -29,37 +29,57 @@ function mergeSheets() {
 
   const out = [];
   const totals = [];
+  const notes = []; // 탭마다: 숫자로 읽지 못해 합계에서 뺀 칸(없으면 빈칸)
+  let unread = 0;
   tables.forEach((t) => {
     const sum = cfg.sumColumns.map(() => 0);
+    const skipped = cfg.sumColumns.map(() => ({ count: 0, sample: '' }));
     let count = 0;
     t.rows.forEach((r) => {
       if (r.every((c) => c === '' || c === null)) return; // 빈 줄은 건너뜀
       out.push([t.name].concat(header.map((h) => { const i = t.head.indexOf(h); return i < 0 ? '' : r[i]; })));
-      cfg.sumColumns.forEach((h, k) => { const i = t.head.indexOf(h); if (i >= 0) sum[k] += mergeNumber_(r[i]); });
+      cfg.sumColumns.forEach((h, k) => {
+        const i = t.head.indexOf(h);
+        if (i < 0) return;
+        const num = mergeNumber_(r[i]);
+        if (num !== null) { sum[k] += num; return; }
+        if (!skipped[k].count) skipped[k].sample = typeof r[i].getTime === 'function' ? '날짜 값' : "'" + r[i] + "'";
+        skipped[k].count += 1;
+        unread += 1;
+      });
       count += 1;
     });
     totals.push([t.name, count].concat(sum));
+    const bad = cfg.sumColumns.map((h, k) => h + ' ' + skipped[k].count + '칸(예: ' + skipped[k].sample + ')').filter((x, k) => skipped[k].count);
+    notes.push(bad.length ? '숫자로 읽지 못해 합계에서 뺀 칸: ' + bad.join(', ') : '');
   });
   const grand = ['전체', totals.reduce((a, t) => a + t[1], 0)].concat(cfg.sumColumns.map((_, k) => totals.reduce((a, t) => a + t[2 + k], 0)));
 
   writeTab_(ss, cfg.mergedSheet, [['출처'].concat(header)].concat(out));
-  writeTab_(ss, cfg.totalSheet, [['탭', '줄 수'].concat(cfg.sumColumns)].concat(totals, [grand]));
-  return { tabs: totals.length, rows: out.length, grand: grand };
+  // 숫자로 읽지 못한 칸이 있는 날에만 전체합계 맨 오른쪽에 '확인 필요' 열을 붙입니다(없으면 예전과 같은 모양).
+  const note = (row, text) => (unread ? row.concat([text]) : row);
+  writeTab_(ss, cfg.totalSheet, [note(['탭', '줄 수'].concat(cfg.sumColumns), '확인 필요')].concat(
+    totals.map((t, k) => note(t, notes[k])), [note(grand, '합계에서 뺀 칸이 모두 ' + unread + '칸이에요. 지점 탭에서 고친 뒤 다시 실행해 주세요')]));
+  return { tabs: totals.length, rows: out.length, grand: grand, unread: unread };
 }
 
 // 탭을 비우고 처음부터 다시 씁니다(없으면 만듭니다). 다른 탭은 건드리지 않습니다.
+// 글자 칸은 앞에 ' 를 붙여 적습니다: 지점 탭에 글자로 적힌 '=…'이 수식으로, '010…'이 숫자로 바뀌지 않습니다(' 는 시트에 안 보임). 숫자·날짜 값은 그대로 옮깁니다.
 function writeTab_(ss, name, rows) {
   const sh = ss.getSheetByName(name) || ss.insertSheet(name);
   sh.clearContents();
   const w = Math.max.apply(null, rows.map((r) => r.length));
-  sh.getRange(1, 1, rows.length, w).setValues(rows.map((r) => r.concat(Array(w - r.length).fill(''))));
+  sh.getRange(1, 1, rows.length, w).setValues(rows.map((r) => r.concat(Array(w - r.length).fill('')).map((c) => (typeof c === 'string' && c !== '' ? "'" + c : c))));
 }
 
-// 숫자 칸: 숫자면 그대로, "12,000원"처럼 글자가 섞이면 숫자만 읽고, 없으면 0
+// 숫자 칸: 숫자면 그대로, 빈칸은 0, "12,000원"·"10개"처럼 '숫자 + 짧은 단위'면 그 숫자.
+// 그 밖의 글("품절(12/9 입고)", "#DIV/0!")과 날짜 값은 글 속의 숫자를 집어 오지 않고 null(합계에서 빼고 '확인 필요'에 적음)로 둡니다.
 function mergeNumber_(v) {
-  if (typeof v === 'number') return v;
-  const m = String(v === undefined || v === null ? '' : v).replace(/,/g, '').match(/-?\d+(\.\d+)?/);
-  return m ? +m[0] : 0;
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  if (v === undefined || v === null || (typeof v === 'string' && v.trim() === '')) return 0;
+  if (typeof v !== 'string') return null;
+  const m = v.trim().match(/^(-?\d[\d,]*(?:\.\d+)?)\s*[A-Za-z가-힣]{0,4}$/);
+  return m ? +m[1].replace(/,/g, '') : null;
 }
 
 // 처음 한 번만: 매일 아침 mergeSheets가 돌도록 트리거 하나(여러 번 눌러도 하나만 남아요)
