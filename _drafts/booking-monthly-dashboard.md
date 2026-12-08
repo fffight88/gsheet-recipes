@@ -77,8 +77,8 @@ excerpt: "예약 시트를 매일 아침 읽어 달마다 확정·대기·취소
 
 ## 이어서 붙여 볼 것
 
-- [확정된 예약을 구글 캘린더에 자동으로 넣기](/booking-to-google-calendar/)
-- [예약 전날 저녁, 손님에게 알림 메일 보내기](/booking-reminder/)
+- [구글폼 예약을 구글 캘린더에 자동 등록하기](/booking-to-google-calendar/)
+- [예약 전날 알림(리마인드) 메일 자동으로 보내기](/booking-reminder/)
 
 ---
 
