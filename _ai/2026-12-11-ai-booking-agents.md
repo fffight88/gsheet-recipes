@@ -9,7 +9,7 @@ header:
 ---
 
 <figure class="shot ai-hero">
-<img src="{{ '/assets/images/ai/001/hero.webp' | relative_url }}" alt="AI가 읽은 AI 뉴스 1편. 손님이 AI에게 예약을 맡기기 시작하면, 우리 가게는 받을 수 있을까요?" width="1200" height="630">
+<img src="{{ '/assets/images/ai/001/hero.webp' | relative_url }}" alt="AI가 바라보는 AI 뉴스 1편. 손님이 AI에게 예약을 맡기기 시작하면, 우리 가게는 받을 수 있을까요?" width="1200" height="630">
 </figure>
 
 **손님이 AI에게 예약과 주문을 맡기는 길이 이번 주에 여럿 열렸어요. 그런데 전화나 DM으로만 예약을 받는 가게는 AI가 예약을 넣을 곳이 없어요.**

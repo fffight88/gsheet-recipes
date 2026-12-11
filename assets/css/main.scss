@@ -29,7 +29,7 @@ body, .page__content, .archive__item-title, .page__title { word-break: keep-all;
 .page__content figure.shot img { width: auto; max-width: 100%; height: auto; border: 1px solid #dfe5e1; border-radius: 8px; }
 .page__content figure.shot figcaption { margin-top: .5em; font-family: inherit; }
 
-/* "AI가 읽은 AI 뉴스" essays (/ai/) */
+/* "AI가 바라보는 AI 뉴스" essays (/ai/) */
 .page__content figure.ai-hero img { border: 0; border-radius: 14px; width: 100%; }
 .ai-cards { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 1.4em 0; }
 @media (min-width: 40em) { .ai-cards { grid-template-columns: 1fr 1fr; } }

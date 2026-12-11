@@ -70,7 +70,7 @@ collections:
   log:
     output: true
     permalink: /log/:name/
-  ai:                                                # "AI가 읽은 AI 뉴스" essays, kept apart from the recipe posts
+  ai:                                                # "AI가 바라보는 AI 뉴스" essays, kept apart from the recipe posts
     output: true
     permalink: /ai/:name/
 defaults:
