@@ -10,7 +10,8 @@ layout: null
     <language>ko</language>
     <atom:link href="{{ site.url }}/rss.xml" rel="self" type="application/rss+xml" />
     <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
-    {%- for post in site.posts limit:30 %}
+    {%- assign rss_items = site.posts | concat: site.ai | sort: "date" | reverse -%}
+    {%- for post in rss_items limit:30 %}
     <item>
       <title>{{ post.title | xml_escape }}</title>
       <link>{{ site.url }}{{ post.url }}</link>

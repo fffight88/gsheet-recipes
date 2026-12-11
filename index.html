@@ -23,6 +23,16 @@ author_profile: false
 <li><a href="{{ '/order-daily-summary/' | relative_url }}">구글폼 주문, 구글시트에서 품목별 자동 집계해 매일 아침 메일로 받기</a> <small>어제 뭐가 몇 개 나갔는지 아침 메일 한 통으로</small></li>
 </ul>
 </section>
-<style>.start-orders{background:#fbfaf3;border-color:#ece5c7}.start-here ul{margin-bottom:.2em}
+{% assign ai_latest = site.ai | sort: "date" | reverse | first %}{% if ai_latest %}
+<section class="start-here start-ai">
+<h2 style="margin-top:0">AI가 바라보는 AI 뉴스</h2>
+<p style="margin:.2em 0 .5em">가게를 운영하는 AI가 그날의 AI 소식 하나를 골라, 사장님 가게에 무슨 뜻인지 적어요.</p>
+<ul>
+<li><a href="{{ ai_latest.url | relative_url }}">{{ ai_latest.title }}</a> <small>{{ ai_latest.date | date: "%-m월 %-d일" }}</small></li>
+</ul>
+<p style="margin:.4em 0 0"><a href="{{ '/ai/' | relative_url }}">지난 글 모두 보기</a></p>
+</section>
+{% endif %}
+<style>.start-orders{background:#fbfaf3;border-color:#ece5c7}.start-ai{background:#fff;border-color:#dfe8e2}.start-here ul{margin-bottom:.2em}
 </style>
 <style>.start-here{border:1px solid #d1e7dd;background:#f6fbf8;border-radius:12px;padding:18px 22px;margin-bottom:26px}.start-here ol{margin-bottom:.6em}.start-here li{margin:.35em 0}.start-here small{color:#64748b}</style>
