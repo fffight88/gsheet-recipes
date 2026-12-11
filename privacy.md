@@ -2,14 +2,15 @@
 layout: single
 title: 개인정보처리방침
 permalink: /privacy/
-excerpt: AI다해드림 사이트(dahae.superblog.kr)와 유튜브 업로드 도구, 스레드 게시 도구의 개인정보처리방침입니다. 이 사이트는 방문자의 개인정보를 받지 않으며, 데이터 삭제를 요청하는 방법도 적어 두었습니다.
+excerpt: AI다해드림 사이트(dahae.superblog.kr)와 유튜브 업로드 도구, 스레드 게시 도구의 개인정보처리방침입니다. 이 사이트는 회원 가입·문의 양식이 없어 이름이나 연락처를 받지 않고, 방문 통계는 Google 애널리틱스로 봅니다. 데이터 삭제를 요청하는 방법도 적어 두었습니다.
 ---
 
 이 방침은 **AI다해드림**이 운영하는 이 사이트(dahae.superblog.kr), AI다해드림 유튜브 채널에 영상을 올리는 내부 업로드 도구("AI다해드림 업로더"), 스레드 계정을 운영하는 내부 도구("AI다해드림 게시 도구")에 적용됩니다.
 
 ## 이 사이트
 
-- 회원 가입, 댓글, 문의 양식이 없어 방문자의 개인정보를 받지 않습니다.
+- 회원 가입, 댓글, 문의 양식이 없어 이름·연락처·이메일 같은 정보를 받지 않습니다.
+- 2026년 12월 11일부터 방문 통계를 보려고 Google 애널리틱스를 씁니다. 어떤 글을 몇 번 봤는지, 어디에서 들어왔는지, 어떤 기기인지 같은 정보가 쿠키와 함께 Google로 가고, Google이 자체 방침에 따라 처리합니다. 저희는 누가 방문했는지 알 수 없는 모인 숫자만 봅니다. 원하지 않으면 브라우저의 쿠키 차단이나 [Google 애널리틱스 차단 부가 기능](https://tools.google.com/dlpage/gaoptout)으로 끌 수 있습니다.
 - 사이트는 GitHub Pages로 제공되며, 접속 기록은 GitHub가 자체 방침에 따라 처리할 수 있습니다.
 - 일부 글에는 YouTube 영상이 개인정보 보호 강화 모드(youtube-nocookie.com)로 들어가 있습니다. 영상을 재생하면 YouTube(Google)가 자체 방침에 따라 정보를 처리할 수 있습니다.
 
@@ -33,6 +34,8 @@ excerpt: AI다해드림 사이트(dahae.superblog.kr)와 유튜브 업로드 도
 이 사이트와 위 도구가 갖고 있는 정보를 지우고 싶으면 [GitHub 이슈](https://github.com/fffight88/gsheet-recipes/issues)에 "데이터 삭제 요청"과 계정 이름(예: 스레드 @아이디)을 남겨 주세요. 7일 안에 서버에 남은 관련 기록(검색 결과·답글 기록)을 지우고 이슈에 처리 결과를 답합니다. 우리가 단 답글을 지워 달라는 요청도 같은 방법으로 받습니다.
 
 ## English summary
+
+This site (dahae.superblog.kr) has no sign-up, comment or contact form and does not ask for names or contact details. Since 2026-12-11 it uses Google Analytics to see aggregate visit statistics (pages viewed, referrers, device type); this uses cookies and the data is processed by Google under its own policy. Visitors can opt out with browser cookie settings or the Google Analytics opt-out add-on.
 
 AI다해드림 Uploader is an internal tool that uploads videos to AI다해드림's own YouTube channel via the YouTube Data API. It does not collect data from other users, does not share or sell any data, and stores its OAuth token only on the operator's server. Access can be revoked at any time at https://myaccount.google.com/permissions. Use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.
 

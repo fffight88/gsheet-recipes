@@ -6,3 +6,10 @@
 {%- comment %} On only where a page (or a _config.yml default) sets `noindex: true`: the daily diary pages, see _config.yml defaults. {% endcomment %}
 {% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
 {% include jsonld.html %}
+{%- comment %} Google 애널리틱스(GA4) 방문 통계 — 2026-12-11 사용자 "애널리틱스 달아". 계정 AI다해드림 · 속성 dahae.superblog.kr · 스트림 16527529544. 구글이 준 설치 코드 그대로. {% endcomment %}
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NCWWBS79"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
