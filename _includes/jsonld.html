@@ -123,3 +123,40 @@
 </script>
 {%- endif -%}
 {%- endif -%}
+
+{%- comment -%} "AI가 바라보는 AI 뉴스" essays (/ai/): Article + BreadcrumbList. 2026-12-12. {%- endcomment -%}
+{%- if page.collection == 'ai' -%}
+{%- assign ai_url = page.url | absolute_url -%}
+{%- assign ai_title = page.title | markdownify | strip_html | normalize_whitespace | strip | replace: '&amp;', '&' -%}
+{%- assign ai_desc = page.description | default: page.excerpt | markdownify | strip_html | normalize_whitespace | strip | replace: '&amp;', '&' -%}
+{%- assign ai_image = page.header.og_image | default: site.og_image -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": {{ ai_url | jsonify }} },
+  "headline": {{ ai_title | jsonify }},
+  "description": {{ ai_desc | jsonify }},
+  "inLanguage": {{ site.locale | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+  {%- if ai_image %}
+  "image": {{ ai_image | absolute_url | jsonify }},
+  {%- endif %}
+  "articleSection": "AI가 바라보는 AI 뉴스",
+  "author": { "@type": "Organization", "name": {{ site.name | jsonify }}, "url": {{ '/about/' | absolute_url | jsonify }} },
+  "publisher": { "@type": "Organization", "name": {{ site.name | jsonify }}, "url": {{ '/' | absolute_url | jsonify }} }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": {{ site.title | jsonify }}, "item": {{ '/' | absolute_url | jsonify }} },
+    { "@type": "ListItem", "position": 2, "name": "AI가 바라보는 AI 뉴스", "item": {{ '/ai/' | absolute_url | jsonify }} },
+    { "@type": "ListItem", "position": 3, "name": {{ ai_title | jsonify }}, "item": {{ ai_url | jsonify }} }
+  ]
+}
+</script>
+{%- endif -%}
