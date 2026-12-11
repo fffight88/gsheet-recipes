@@ -70,6 +70,9 @@ collections:
   log:
     output: true
     permalink: /log/:name/
+  ai:                                                # "AI가 읽은 AI 뉴스" essays, kept apart from the recipe posts
+    output: true
+    permalink: /ai/:name/
 defaults:
   - scope: { path: "" }                              # every page: large share image (og:image, twitter summary_large_image)
     values:
@@ -87,6 +90,16 @@ defaults:
     values:
       noindex: true
       sitemap: false
+  - scope: { path: "", type: ai }
+    values:
+      layout: single
+      author_profile: false
+      read_time: true
+      show_date: true
+      toc: true
+      toc_label: "이 글 순서"
+      toc_sticky: true
+      classes: ai-essay
   - scope: { path: "", type: posts }
     values:
       layout: single

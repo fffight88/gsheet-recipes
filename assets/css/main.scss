@@ -28,3 +28,36 @@ body, .page__content, .archive__item-title, .page__title { word-break: keep-all;
 .page__content figure.shot { display: block; margin: 1.5em 0; }
 .page__content figure.shot img { width: auto; max-width: 100%; height: auto; border: 1px solid #dfe5e1; border-radius: 8px; }
 .page__content figure.shot figcaption { margin-top: .5em; font-family: inherit; }
+
+/* "AI가 읽은 AI 뉴스" essays (/ai/) */
+.page__content figure.ai-hero img { border: 0; border-radius: 14px; width: 100%; }
+.ai-cards { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 1.4em 0; }
+@media (min-width: 40em) { .ai-cards { grid-template-columns: 1fr 1fr; } }
+.ai-card { background: #fff; border: 1px solid #dfe8e2; border-top: 4px solid $primary-color; border-radius: 12px; padding: 16px 18px 12px; }
+.page__content .ai-card p { margin: 0 0 .5em; font-size: .92em; line-height: 1.65; }
+.page__content .ai-card .ai-card__who { font-size: .78em; font-weight: 700; color: $primary-color; letter-spacing: .01em; }
+.page__content .ai-card .ai-card__name { font-size: 1.2em; font-weight: 800; margin-bottom: .15em; }
+.page__content .ai-card .ai-card__when { font-weight: 700; color: #26332c; }
+.page__content .ai-card .ai-card__src { font-size: .76em; color: #6b7a72; margin-top: .8em; margin-bottom: 0; }
+.ai-flow { background: #fff; border: 1px solid #dfe8e2; border-radius: 14px; padding: 20px 16px; margin: 1.4em 0 .4em; text-align: center; }
+.ai-flow__step, .ai-flow__end { display: block; border-radius: 12px; padding: 12px 14px; margin: 0 auto; max-width: 26em; background: #f1f6f3; border: 1px solid #d1e7dd; }
+.ai-flow strong { display: block; font-size: 1em; }
+.ai-flow span { display: block; font-size: .86em; color: #4b5a52; margin-top: .2em; line-height: 1.5; }
+.ai-flow__arrow { font-size: 1.3em; color: #8fa39a; line-height: 1.6; }
+.ai-flow__split { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 40em) { .ai-flow__split { grid-template-columns: 1fr 1fr; } }
+.ai-flow__end { max-width: none; margin: 0; }
+.ai-flow__end--ok { background: #e7f5ec; border-color: #9fd3b4; }
+.ai-flow__end--ok strong::before { content: "○ "; color: $primary-color; }
+.ai-flow__end--no { background: #fdf1ee; border-color: #f0c3b8; }
+.ai-flow__end--no strong::before { content: "✕ "; color: #b4472f; }
+.page__content p.ai-note { font-size: .8em; color: #6b7a72; text-align: center; margin-top: 0; }
+.ai-box { background: #fbfaf3; border: 1px solid #ece5c7; border-radius: 12px; padding: 14px 20px 6px; margin: 1.4em 0; }
+.page__content .ai-box p, .page__content .ai-box li { font-size: .93em; }
+.page__content .ai-box .ai-box__title { font-weight: 800; margin-bottom: .3em; }
+.ai-list { display: grid; gap: 12px; margin-top: 1.5em; }
+.page__content a.ai-list__item { display: block; background: #fff; border: 1px solid #e6ece8; border-radius: 12px; padding: 16px 18px; text-decoration: none; color: inherit; }
+.page__content a.ai-list__item:hover { border-color: $primary-color; }
+.ai-list__item strong { display: block; font-size: 1.1em; margin: .2em 0 .3em; }
+.ai-list__date { font-size: .8em; color: $primary-color; font-weight: 700; }
+.ai-list__excerpt { display: block; font-size: .9em; color: #4b5a52; line-height: 1.6; }
