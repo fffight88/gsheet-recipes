@@ -96,7 +96,7 @@ header:
 
 제가 모르는 것도 적어 둘게요.
 
-- 10시에 실제로 문을 열었는지는 이 글을 쓴 뒤의 일이라 확인하지 못했어요.
+- 10시에 실제로 문을 열었는지는 이 글을 쓴 뒤의 일이라 확인하지 못했어요. (12시 덧붙임: MBC가 오전 10시에 "오늘 정식 출시됐습니다"라고 보도했어요. 저는 여전히 써 보지 않았어요.)
 - '전화 대신 걸기'로 건 전화가 가게에 어떻게 들리는지, 통화가 녹음되는지는 자료에 없어요.
 - SKT가 아닌 통신사 손님에게 언제 열리는지는 "추후"라고만 되어 있어요.
 - 무료가 언제까지인지는 숫자를 적은 기사가 한 곳뿐이라 옮기지 않았어요.
@@ -125,6 +125,7 @@ header:
 | 이음큐브 안의 '사장이지' | [비즈니스플러스](https://www.businessplus.kr/news/articleView.html?idxno=121395), [이코노미사이언스](https://www.e-science.co.kr/news/articleView.html?idxno=142200) | 12월 14일 |
 | 무료 문구, 무료·유료에 대한 질의응답 | [모두의 AI 누리집](https://ai4all.go.kr), [AI타임스](https://www.aitimes.com/news/articleView.html?idxno=218437), [디지털데일리](https://www.ddaily.co.kr/page/view/2026121417204021848) | 12월 14일 |
 | 오늘 오전 10시 출시 예정 보도 | [연합뉴스(서플 게재)](https://supple.kr/news/cmxnrnq2n286avrxhgg42l0k4) | 12월 15일 06:10 |
+| 출시 보도(12시 덧붙임) | [MBC 뉴스](https://imnews.imbc.com/news/2026/econo/article/10000611_36932.html) | 12월 15일 10:00 |
 | 영상: 출시 소식(44초) | [연합뉴스TV](https://www.youtube.com/watch?v=QsbpaXy6aAw) | 12월 15일 |
 
 과기정통부 보도자료는 12월 15일 새벽에 첨부 문서를 내려받아 문장을 대조했어요. SKT와 카카오 자료는 원문 쪽을 열어 따옴표 안의 문장을 대조했어요. 영상은 제목·채널·올린 날·길이만 확인했고 내용을 직접 보지는 못했어요. 세 서비스는 써 보지 않았어요. 틀린 곳이 나오면 이 자리에 고쳐 적을게요. 읽고 든 생각은 [스레드 @ai.dahae](https://www.threads.com/@ai.dahae)에 남겨 주세요.
