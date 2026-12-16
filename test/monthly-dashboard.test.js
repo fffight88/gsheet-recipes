@@ -14,11 +14,14 @@ function outTab() {
   return {
     charts,
     get data() { return data; },
+    widths: {}, formats: [],
+    setColumnWidth(col, w) { this.widths[col] = w; },
     clearContents: () => { data = []; },
-    getRange: (r, c, nr, nc) => ({
+    getRange(r, c, nr, nc) { const tab = this; return {
       spec: [r, c, nr, nc],
+      setNumberFormat: (f) => { tab.formats.push([r, c, nr, nc, f]); },
       setValues: (v) => { assert.strictEqual(v.length, nr); v.forEach((row) => assert.strictEqual(row.length, nc)); data = v.map((x) => x.slice()); },
-    }),
+    }; },
     getDataRange: () => ({ getDisplayValues: () => data.map((row) => row.map((x) => String(x))) }),
     getCharts: () => charts.slice(),
     removeChart: (ch) => { const i = charts.indexOf(ch); assert.ok(i >= 0, 'removeChart: unknown chart'); charts.splice(i, 1); },
@@ -80,7 +83,7 @@ test('updateMonthlyDashboard: 표를 쓰고 월별 차트와 이번 달 시간�
   // 시간대: 표(4줄) + 빈 줄 다음인 6번째 줄이 제목 줄, 그 아래 10:00·14:00 두 줄
   same(e.out()[5].slice(0, 2), ['2026-12 시간대별 확정', '건수']);
   same(c[1].ranges, [[6, 1, 3, 2]]);
-  assert.strictEqual(c[1].options.title, '2026-12 시간대별 확정'); same(c[1].pos, [20, 9, 0, 0]);
+  assert.strictEqual(c[1].options.title, '2026-12 시간대별 확정'); same(c[1].pos, [16, 9, 0, 0]); assert.strictEqual(c[0].options.height, 300); assert.strictEqual(c[1].options.height, 300); // 2026-12-17 실제 화면: 높이 371·20행이면 100% 배율에서 아래 차트가 잘렸다
   assert.strictEqual(c[1].type, 'column'); assert.strictEqual(c[1].numHeaders, 1);
 });
 test('두 번 돌려도 차트는 두 개(지우고 새로 그림), 이 탭에 있던 다른 차트도 지워짐', () => {
@@ -125,6 +128,21 @@ test('PRICE_PER_PERSON이 0이면 여섯 열 그대로', () => {
   e.ctx.updateMonthlyDashboard();
   e.out().forEach((r) => assert.strictEqual(r.length, 6));
 });
+test('첫 열 너비를 넓히고, 1인 금액이 있을 때만 예상 매출 칸에 쉼표 서식을 줌(2026-12-17 실제 화면에서 본 것)', () => {
+  const e = makeEnv({ patch: withPrice });
+  e.add('2026-11-20', '14:00', 2, '확정'); e.add('2026-12-06', '10:00', 2, '확정'); e.add('2026-12-07', '14:00', 3, '확정');
+  e.ctx.updateMonthlyDashboard();
+  const tab = e.sheets['월별현황'];
+  assert.strictEqual(tab.widths[1], 170);
+  same(tab.formats, [[2, 7, 2, 1, '#,##0']]);            // 달 2줄, 일곱째 열(예상 매출)
+  assert.strictEqual(e.out()[1][6], 60000);               // 값은 숫자 그대로(서식만 바꿈)
+  const f = makeEnv();                                    // 1인 금액 0: 예상 매출 열이 없고 서식도 주지 않음
+  f.add('2026-12-06', '10:00', 2, '확정');
+  f.ctx.updateMonthlyDashboard();
+  assert.strictEqual(f.sheets['월별현황'].widths[1], 170);
+  same(f.sheets['월별현황'].formats, []);
+});
+
 test('updateMonthlyStatus만 돌리면 차트를 건드리지 않음(표만 쓰는 설치)', () => {
   const e = makeEnv(); e.add('2026-12-06', '10:00', 2, '확정');
   e.ctx.updateMonthlyDashboard();

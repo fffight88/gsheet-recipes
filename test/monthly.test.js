@@ -8,8 +8,8 @@ const { makeSheet } = require('./sheetmock');
 
 function outTab() {
   let data = [];
-  return { get data() { return data; }, clearContents: () => { data = []; },
-    getRange: (r, c, nr, nc) => ({ setValues: (v) => { assert.strictEqual(v.length, nr); v.forEach((row) => assert.strictEqual(row.length, nc)); data = v.map((x) => x.slice()); } }) };
+  return { get data() { return data; }, clearContents: () => { data = []; }, widths: {}, formats: [], setColumnWidth(col, w) { this.widths[col] = w; },
+    getRange(r, c, nr, nc) { const tab = this; return { setNumberFormat: (f) => { tab.formats.push([r, c, nr, nc, f]); }, setValues: (v) => { assert.strictEqual(v.length, nr); v.forEach((row) => assert.strictEqual(row.length, nc)); data = v.map((x) => x.slice()); } }; } };
 }
 function makeEnv({ now = '2026-12-05T00:30:00Z', also = [] } = {}) {
   const sheets = {};

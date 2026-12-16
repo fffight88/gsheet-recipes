@@ -1,5 +1,5 @@
 /**
- * 월별 예약 현황 시트 (예약 세트 PREMIUM용, 1편 '예약 확정 메일' 코드에 덧붙이는 파일)
+ * 월별 예약 현황 시트 (1편 '예약 확정 메일' 코드에 덧붙이는 파일)
  *
  * - '예약목록'을 읽어 '월별현황' 탭에 달마다 확정·대기·취소 건수와 확정 인원, 취소 비율을 적고,
  * - 아래에 이번 달 시간대별 확정 건수(어느 시간이 잘 차는지)를 적습니다.
@@ -73,7 +73,10 @@ function updateMonthlyStatus() {
   const sh = ss.getSheetByName(MONTHLY_CONFIG.STATUS_SHEET) || ss.insertSheet(MONTHLY_CONFIG.STATUS_SHEET);
   sh.clearContents();
   sh.getRange(1, 1, out.length, head.length).setValues(out);
-  return Object.keys(months).length;
+  sh.setColumnWidth(1, 170);                                          // 첫 열을 넓혀 '2026-12 시간대별 확정' 같은 긴 글자가 잘리지 않게
+  const monthCount = Object.keys(months).length;
+  if (price && monthCount) sh.getRange(2, head.length, monthCount, 1).setNumberFormat('#,##0'); // 예상 매출에 쉼표
+  return monthCount;
 }
 
 /** 표를 새로 쓰고 차트도 다시 그립니다(차트까지 쓰는 경우 매일 아침 트리거가 부르는 함수). 적은 달 수를 돌려줍니다. */
@@ -102,15 +105,16 @@ function monthlyDrawCharts_() {
     drawn++;
   }
   if (slots) {                                                        // 이번 달 시간대, 건수 두 열
-    monthlyInsertChart_(sh, sh.getRange(slotHead + 1, 1, slots + 1, 2), col[slotHead], 20);
+    monthlyInsertChart_(sh, sh.getRange(slotHead + 1, 1, slots + 1, 2), col[slotHead], 16); // 위 차트(높이 300) 바로 아래 줄
     drawn++;
   }
   return drawn;
 }
 
-/** 표 오른쪽(I열)에 막대 차트 하나를 넣습니다. 범위의 첫 줄은 제목 줄입니다. */
+/** 표 오른쪽(I열)에 막대 차트 하나를 넣습니다. 범위의 첫 줄은 제목 줄입니다. 높이를 300으로 줄여 두 차트가 한 화면에 들어오게 합니다. */
 function monthlyInsertChart_(sh, range, title, row) {
-  sh.insertChart(sh.newChart().asColumnChart().addRange(range).setNumHeaders(1).setOption('title', title).setPosition(row, 9, 0, 0).build());
+  sh.insertChart(sh.newChart().asColumnChart().addRange(range).setNumHeaders(1)
+    .setOption('title', title).setOption('width', 600).setOption('height', 300).setPosition(row, 9, 0, 0).build());
 }
 
 /** 표만 쓸 때: 처음 한 번 실행하세요. 여러 번 눌러도 트리거는 하나만 남습니다. */
