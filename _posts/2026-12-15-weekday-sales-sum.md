@@ -110,6 +110,7 @@ F2부터 F8까지 범위를 잡고 Ctrl+D를 누르면 요일마다 합계가 �
 - [예약 명단에서 같은 시간에 겹친 예약 찾기 (COUNTIFS 한 줄)](/double-booking-countifs/)
 - [어제 들어온 주문을 매일 아침 메일 한 통으로 받기](/order-daily-summary/)
 - [지점별 시트를 매일 아침 한 시트로 모으기](/merge-sheets/)
+- [매월 1일 아침, 지난달 매출 요약을 메일로 받기](/sales-monthly-report/): 합계와 전월 대비, 품목 순위가 메일 한 통으로 와요.
 
 ---
 
