@@ -4,7 +4,7 @@ description: "구글시트(구글 스프레드시트)에서 월별 예약 현황
 excerpt: "예약 시트를 매일 아침 읽어 달마다 확정·대기·취소 건수와 취소 비율, 예상 매출을 표로 적고 월별 예약과 시간대별 예약을 막대 차트로 그려 주는 앱스스크립트 레시피. 예약 확정 메일 레시피에 덧붙입니다."
 ---
 
-<!-- 발행 전 할 일(12/23 주간 예정): ① 실제 구글 계정 시험(**12/17 끝** — `media/longform/L04/build/realtest/`, 글 끝 확인 범위 고침. 차트 화면 그림도 12/17 08시대에 넣음 — `assets/images/booking-monthly-dashboard/00-dashboard-morning.webp`, 표 숫자도 그 화면과 같게 맞춤) ② 파일 이름을 _posts/2026-12-23-booking-monthly-dashboard.md로 ③ 발행 뒤 gsc_request.js --request ④ README 테스트 목록에 monthly-dashboard 추가. -->
+<!-- 발행 전 할 일(12/23 주간 예정): ① 실제 구글 계정 시험(**12/17 끝** — `media/longform/L04/build/realtest/`, 글 끝 확인 범위 고침. 차트 화면 그림도 12/17 08시대에 넣음 — `assets/images/booking-monthly-dashboard/00-dashboard-morning.webp`, 표 숫자도 그 화면과 같게 맞춤) ② 파일 이름을 _posts/2026-12-23-booking-monthly-dashboard.md로 ③ 발행 뒤 gsc_request.js --request ④ README 테스트 목록에 monthly-dashboard 추가(12/18 확인 — 이미 있음, 전부 돌리는 test/run_all.sh 추가). -->
 
 이번 달 예약이 지난달보다 늘었는지, 어느 시간이 먼저 차는지, 취소는 얼마나 나오는지. 궁금하긴 한데 `예약목록`을 위에서부터 눈으로 세기는 어렵죠. 피벗 테이블과 차트를 직접 만들어 둘 수도 있지만, 취소 비율이나 이번 달 시간대처럼 보고 싶은 것을 하나씩 더할 때마다 손이 가요.
 
