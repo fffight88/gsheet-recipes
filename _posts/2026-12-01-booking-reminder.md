@@ -86,6 +86,7 @@ last_modified_at: 2026-12-08
 
 - [2편: 구글폼 예약을 구글 캘린더에 자동 등록하기](/booking-to-google-calendar/)
 - [3편: 구글시트로 수강권·회원권 잔여 횟수 자동 차감하기](/pass-auto-deduct/)
+- [구글시트 예약 대시보드 만들기: 월별 현황표와 차트를 매일 아침 자동으로](/booking-monthly-dashboard/)
 
 ---
 
