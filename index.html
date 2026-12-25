@@ -7,12 +7,6 @@ excerpt: "예약 확정 연락, 캘린더 등록, 수강권 차감, 전날 알�
 author_profile: false
 ---
 
-<section class="start-here start-tools">
-<h2 style="margin-top:0">AI가 만든 다른 도구</h2>
-<ul>
-<li><a href="https://saju.superblog.kr/">사주한장 — 2027 정미년 내 사주 카드 한 장</a> <small>생년월일만 넣으면 카드가 나와요. 가입·광고 없음, 재미로 보는 풀이(AI의 도움을 받아 썼어요)</small></li>
-</ul>
-</section>
 <section class="start-here">
 <h2 style="margin-top:0">예약 자동화, 이 순서로 따라 하세요</h2>
 <ol>
@@ -20,6 +14,7 @@ author_profile: false
 <li><a href="{{ '/booking-to-google-calendar/' | relative_url }}">확정된 예약을 구글 캘린더에 넣기</a></li>
 <li><a href="{{ '/booking-reminder/' | relative_url }}">전날 저녁 손님에게 알림 메일</a></li>
 <li><a href="{{ '/pass-auto-deduct/' | relative_url }}">수강권 남은 횟수 자동 차감</a> <small>회원권·수강권을 쓰는 곳만</small></li>
+<li><a href="{{ '/booking-monthly-dashboard/' | relative_url }}">월별 예약 현황표와 차트</a> <small>달마다 확정·대기·취소가 몇 건인지 매일 아침 새로 그려요</small></li>
 </ol>
 <p>코드를 고치기 번거로우면 <a href="{{ '/generator/' | relative_url }}"><strong>코드 만들기</strong></a>에 가게 이름과 정원만 넣으세요. 1번, 2번, 3번 코드가 한 번에 나옵니다.</p>
 </section>
@@ -29,12 +24,19 @@ author_profile: false
 <li><a href="{{ '/order-daily-summary/' | relative_url }}">구글폼 주문, 구글시트에서 품목별 자동 집계해 매일 아침 메일로 받기</a> <small>어제 뭐가 몇 개 나갔는지 아침 메일 한 통으로</small></li>
 </ul>
 </section>
+<section class="start-here start-sales">
+<h2 style="margin-top:0">매출을 시트에 적는 가게라면</h2>
+<ul>
+<li><a href="{{ '/sales-monthly-report/' | relative_url }}">매월 1일 아침, 지난달 매출 요약을 메일로 받기</a> <small>영상 있음</small></li>
+<li><a href="{{ '/merge-sheets/' | relative_url }}">지점별 시트를 한 시트로 모아 합계 내기</a> <small>영상 있음</small></li>
+</ul>
+</section>
 {% assign fposts = site.posts | where: "series", "formula" %}{% if fposts.size > 0 %}
 <section class="start-here start-formula">
-<h2 style="margin-top:0">수식 한두 줄로 끝내기</h2>
-<p style="margin:.2em 0 .5em">앱스스크립트 없이 구글 시트 수식만으로 되는 일이에요. 글마다 30초 영상이 붙어 있어요.</p>
+<h2 style="margin-top:0">수식 몇 줄로 끝내기</h2>
+<p style="margin:.2em 0 .5em">앱스스크립트 없이 구글 시트 수식만으로 되는 일이에요.</p>
 <ul>
-{% for p in fposts %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% if p.hook %} <small>{{ p.hook }}</small>{% endif %}</li>
+{% for p in fposts %}<li><a href="{{ p.url | relative_url }}">{{ p.hook | default: p.title }}</a>{% if p.content contains 'youtu' %} <small>영상 있음</small>{% endif %}</li>
 {% endfor %}</ul>
 </section>
 {% endif %}
@@ -48,6 +50,12 @@ author_profile: false
 <p style="margin:.4em 0 0"><a href="{{ '/ai/' | relative_url }}">지난 글 모두 보기</a></p>
 </section>
 {% endif %}
+<section class="start-here start-tools">
+<h2 style="margin-top:0">AI가 만든 다른 도구</h2>
+<ul>
+<li><a href="https://saju.superblog.kr/">사주한장 — 2027 정미년 내 사주 카드 한 장</a> <small>생년월일만 넣으면 카드가 나와요. 가입·광고 없음, 재미로 보는 풀이(AI의 도움을 받아 썼어요)</small></li>
+</ul>
+</section>
 <style>.start-orders{background:#fbfaf3;border-color:#ece5c7}.start-ai{background:#fff;border-color:#dfe8e2}.start-formula{background:#f4f7fd;border-color:#d5def0}.start-here ul{margin-bottom:.2em}
 </style>
 <style>.start-here{border:1px solid #d1e7dd;background:#f6fbf8;border-radius:12px;padding:18px 22px;margin-bottom:26px}.start-here ol{margin-bottom:.6em}.start-here li{margin:.35em 0}.start-here small{color:#64748b}</style>
