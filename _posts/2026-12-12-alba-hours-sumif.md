@@ -36,8 +36,8 @@ last_modified_at: 2026-12-27
 <p><a class="btn btn--primary" href="{{ '/assets/files/alba-pay-2027.xlsx' | relative_url }}" download>알바 근무시간·급여 양식 내려받기 (xlsx, 36KB)</a></p>
 
 <figure class="shot">
-<img src="{{ '/assets/images/alba-pay-2027/04-form-hours.webp' | relative_url }}" alt="내려받은 양식의 예시 탭. 왼쪽에 이름, 날짜, 출근, 퇴근과 저절로 계산된 근무시간, 시급, 하루 급여가 있고 오른쪽에 김알바 17시간, 이알바 12시간, 박알바 8시간 합계와 급여 합계가 있다" width="760" height="116" loading="lazy">
-<figcaption>양식의 '예시' 탭. 이 글의 예시와는 다른 주의 지어낸 자료예요</figcaption>
+<img src="{{ '/assets/images/alba-hours/04-form.webp' | relative_url }}" alt="내려받은 양식의 예시 탭 일부. 위 표에 이름, 날짜, 출근, 퇴근과 저절로 계산된 근무시간이 있고, 아래 표에 김알바 17시간, 이알바 12시간, 박알바 8시간 합계와 급여 합계가 있다" width="586" height="358" loading="lazy">
+<figcaption>양식의 '예시' 탭에서 두 곳을 크게 보인 것. 위는 적는 칸, 아래는 사람별 합계 (이 글의 예시와는 다른 주의 지어낸 자료)</figcaption>
 </figure>
 
 - **요일 대신 날짜를 적어요.** 2027년 1월 1일부터 최저시급이 바뀌어서, 날짜를 보고 그날의 시급을 고르게 했습니다. `2027-01-02`처럼 해까지 적어 주세요.
