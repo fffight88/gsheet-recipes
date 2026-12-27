@@ -38,6 +38,13 @@
     var guide = String(cfg.guide || '').split(/\r?\n/).map(q).filter(Boolean).join('\\n');
     return c.replace(/(const REMIND_CONFIG = \{[\s\S]*?\n[ \t]*GUIDE:\s*)'(?:[^'\\\n]|\\.)*'/, function (m, head) { return head + "'" + guide + "'"; });
   }
-  root.buildBookingCode = buildBookingCode; root.buildReminderCode = buildReminderCode;
-  if (typeof module !== 'undefined' && module.exports) module.exports = { buildBookingCode: buildBookingCode, buildReminderCode: buildReminderCode };
+  function buildWaitlistCode(template, cfg) { // 취소가 나면 대기 손님을 올리는 코드에 값을 넣는다. 정원은 예약 코드와 같은 숫자여야 한다
+    var c = template;
+    c = setStr(c, 'WAITLIST_CONFIG', 'SHOP_NAME', cfg.shopName);
+    c = setStr(c, 'WAITLIST_CONFIG', 'OWNER_EMAIL', cfg.ownerEmail);
+    c = setStr(c, 'WAITLIST_CONFIG', 'BOOKING_SHEET', cfg.sheetName || '예약목록');
+    return setNum(c, 'WAITLIST_CONFIG', 'CAPACITY_PER_SLOT', cfg.capacity);
+  }
+  root.buildBookingCode = buildBookingCode; root.buildReminderCode = buildReminderCode; root.buildWaitlistCode = buildWaitlistCode;
+  if (typeof module !== 'undefined' && module.exports) module.exports = { buildBookingCode: buildBookingCode, buildReminderCode: buildReminderCode, buildWaitlistCode: buildWaitlistCode };
 })(typeof window !== 'undefined' ? window : globalThis);

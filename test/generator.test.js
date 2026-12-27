@@ -2,7 +2,7 @@
 // Run: node test/generator.test.js
 const fs = require('fs'), vm = require('vm'), assert = require('assert'), path = require('path');
 const { makeSheet } = require('./sheetmock');
-const { buildBookingCode, buildReminderCode } = require('../assets/js/booking-generator.js');
+const { buildBookingCode, buildReminderCode, buildWaitlistCode } = require('../assets/js/booking-generator.js');
 const read = (f) => fs.readFileSync(path.join(__dirname, '../_includes/code', f), 'utf8');
 
 function run(code) {
@@ -77,5 +77,30 @@ for (const file of ['booking-auto-confirm.gs', 'booking-with-calendar.gs']) {
   const tpl = "const CONFIG = {\n  SHOP_NAME: '가',   // '가게' 이름\n  OWNER_EMAIL: 'o@example.com',\n  SHEET_NAME: '예약목록',\n  CAPACITY_PER_SLOT: 4,\n};\nconst FIELDS = {\n  name: '이름',\n  phone: '연락처',\n  email: '이메일',\n  date: '희망 날짜',\n  time: '희망 시간',\n  people: '인원',\n};\n";
   const c = conf(buildBookingCode(tpl, Object.assign({}, cfg, { shopName: '우리 OWNER_EMAIL:' })));
   assert.strictEqual(c.__C.SHOP_NAME, '우리 OWNER_EMAIL:'); assert.strictEqual(c.__C.OWNER_EMAIL, 'boss@example.com'); n++;
+}
+// ---------- 2026-12-28 취소가 나면 대기 손님 올리기: 예약·전날 알림 코드와 한 번에 붙여 넣어도 돌아가는지 ----------
+const wtpl = read('booking-waitlist.gs'), wcfg = { shopName: cfg.shopName, ownerEmail: cfg.ownerEmail, sheetName: cfg.sheetName, capacity: cfg.capacity };
+for (const file of ['booking-auto-confirm.gs', 'booking-with-calendar.gs']) {
+  const all = [buildBookingCode(read(file), cfg), buildReminderCode(rtpl, { shopName: cfg.shopName, sheetName: cfg.sheetName, hour: 18, guide: '' }), buildWaitlistCode(wtpl, wcfg)].join('\n\n');
+  const env = run(all); n++;
+  const wc = vm.runInContext('WAITLIST_CONFIG', env.ctx);
+  assert.strictEqual(wc.SHOP_NAME, "냥이's 미용실"); assert.strictEqual(wc.OWNER_EMAIL, 'boss@example.com'); assert.strictEqual(wc.BOOKING_SHEET, '예약 정리'); n++;
+  assert.strictEqual(wc.CAPACITY_PER_SLOT, vm.runInContext('CONFIG.CAPACITY_PER_SLOT', env.ctx), 'same capacity in both blocks'); n++;
+  env.ctx.LockService = { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) }; env.ctx.SpreadsheetApp.flush = () => {};
+  env.ctx.Utilities.formatDate = () => '2026-12-01';
+  env.ctx.onFormSubmit(answers('가', 2)); env.ctx.onFormSubmit(answers('나', 1));
+  const sh = env.sheets['예약 정리'], st = () => sh.rows.slice(1).map((r) => r[7]);
+  assert.deepStrictEqual(st(), ['확정', '대기']); n++;
+  sh.getRange(2, 8).setValue('취소');
+  const before = env.mails.length, edit = (name) => env.ctx.onWaitlistEdit({ range: { getSheet: () => ({ getName: () => name }) } });
+  assert.strictEqual(edit('다른 탭'), null); assert.deepStrictEqual(st(), ['취소', '대기'], 'other tab ignored'); n++;
+  assert.strictEqual(edit('예약 정리').promoted, 1); assert.deepStrictEqual(st(), ['취소', '확정']); n++;
+  const sent = env.mails.slice(before); assert.deepStrictEqual(sent.map((m) => m.to), ['나@example.com', 'boss@example.com']); assert.ok(sent[0].subject.includes("냥이's 미용실")); n++;
+}
+assert.throws(() => buildWaitlistCode(wtpl, Object.assign({}, wcfg, { capacity: 0 }))); n++;
+{
+  const c = {}; vm.createContext(c); const tricky = "가게 CAPACITY_PER_SLOT: 9 BOOKING_SHEET: 'z'";
+  vm.runInContext(buildWaitlistCode(wtpl, Object.assign({}, wcfg, { shopName: tricky })) + ';globalThis.__W = WAITLIST_CONFIG;', c);
+  assert.strictEqual(c.__W.SHOP_NAME, tricky); assert.strictEqual(c.__W.CAPACITY_PER_SLOT, 2); assert.strictEqual(c.__W.BOOKING_SHEET, '예약 정리'); n++;
 }
 console.log('generator tests passed:', n);
