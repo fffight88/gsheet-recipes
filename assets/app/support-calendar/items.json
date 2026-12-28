@@ -17,6 +17,15 @@
    "regions": [],
    "situations": [
     "직장인"
+   ],
+   "cats": [
+    "living"
+   ],
+   "tags": [
+    "세금",
+    "국세청",
+    "홈택스",
+    "저소득"
    ]
   },
   {
@@ -37,6 +46,17 @@
     "직장인",
     "가게 사장님",
     "아이 키움"
+   ],
+   "cats": [
+    "living",
+    "baby",
+    "shop"
+   ],
+   "tags": [
+    "세금",
+    "국세청",
+    "홈택스",
+    "저소득"
    ]
   },
   {
@@ -57,7 +77,15 @@
     "30대"
    ],
    "regions": [],
-   "situations": []
+   "situations": [],
+   "cats": [
+    "school"
+   ],
+   "tags": [
+    "등록금",
+    "대학생",
+    "한국장학재단"
+   ]
   },
   {
    "id": "farm-startup-scholarship-2027-1",
@@ -77,7 +105,15 @@
     "30대"
    ],
    "regions": [],
-   "situations": []
+   "situations": [],
+   "cats": [
+    "school"
+   ],
+   "tags": [
+    "등록금",
+    "대학생",
+    "농업"
+   ]
   },
   {
    "id": "seoul-youth-ai-2027",
@@ -98,7 +134,14 @@
    "regions": [
     "서울"
    ],
-   "situations": []
+   "situations": [],
+   "cats": [
+    "job"
+   ],
+   "tags": [
+    "인공지능",
+    "청년"
+   ]
   },
   {
    "id": "nps-first-premium",
@@ -117,7 +160,14 @@
     "10대"
    ],
    "regions": [],
-   "situations": []
+   "situations": [],
+   "cats": [
+    "insure"
+   ],
+   "tags": [
+    "국민연금",
+    "청년"
+   ]
   },
   {
    "id": "first-meeting-voucher",
@@ -136,6 +186,14 @@
    "regions": [],
    "situations": [
     "아이 키움"
+   ],
+   "cats": [
+    "baby"
+   ],
+   "tags": [
+    "출산",
+    "신생아",
+    "바우처"
    ]
   },
   {
@@ -155,6 +213,14 @@
    "regions": [],
    "situations": [
     "아이 키움"
+   ],
+   "cats": [
+    "baby"
+   ],
+   "tags": [
+    "출산",
+    "육아",
+    "아기"
    ]
   },
   {
@@ -174,6 +240,13 @@
    "regions": [],
    "situations": [
     "아이 키움"
+   ],
+   "cats": [
+    "baby"
+   ],
+   "tags": [
+    "산후도우미",
+    "출산"
    ]
   },
   {
@@ -194,6 +267,14 @@
    "regions": [],
    "situations": [
     "부모님 모심"
+   ],
+   "cats": [
+    "senior"
+   ],
+   "tags": [
+    "노인",
+    "연금",
+    "노령"
    ]
   },
   {
@@ -214,6 +295,15 @@
    "situations": [
     "직장인",
     "아이 키움"
+   ],
+   "cats": [
+    "baby",
+    "job"
+   ],
+   "tags": [
+    "출산",
+    "육아",
+    "고용보험"
    ]
   },
   {
@@ -235,6 +325,13 @@
     "직장인",
     "가게 사장님",
     "아이 키움"
+   ],
+   "cats": [
+    "baby"
+   ],
+   "tags": [
+    "출산",
+    "프리랜서"
    ]
   },
   {
@@ -253,6 +350,13 @@
    "regions": [],
    "situations": [
     "아이 키움"
+   ],
+   "cats": [
+    "baby"
+   ],
+   "tags": [
+    "산부인과",
+    "병원비"
    ]
   },
   {
@@ -269,7 +373,15 @@
    "checked": "2026-12-28",
    "ages": [],
    "regions": [],
-   "situations": []
+   "situations": [],
+   "cats": [
+    "living"
+   ],
+   "tags": [
+    "장보기",
+    "식비",
+    "먹거리"
+   ]
   },
   {
    "id": "seoul-job-2027",
@@ -289,6 +401,13 @@
    ],
    "situations": [
     "일자리 찾는 중"
+   ],
+   "cats": [
+    "job"
+   ],
+   "tags": [
+    "공공근로",
+    "취업"
    ]
   },
   {
@@ -309,7 +428,15 @@
     "30대"
    ],
    "regions": [],
-   "situations": []
+   "situations": [],
+   "cats": [
+    "school"
+   ],
+   "tags": [
+    "등록금",
+    "대학생",
+    "한국장학재단"
+   ]
   },
   {
    "id": "forest-voucher-2027h1",
@@ -325,7 +452,14 @@
    "checked": "2026-12-28",
    "ages": [],
    "regions": [],
-   "situations": []
+   "situations": [],
+   "cats": [
+    "living"
+   ],
+   "tags": [
+    "휴양림",
+    "여행"
+   ]
   },
   {
    "id": "seoul-owner-employment-insurance",
@@ -346,6 +480,14 @@
    ],
    "situations": [
     "가게 사장님"
+   ],
+   "cats": [
+    "shop",
+    "insure"
+   ],
+   "tags": [
+    "소상공인",
+    "자영업"
    ]
   },
   {
@@ -365,6 +507,17 @@
    "situations": [
     "가게 사장님",
     "직장인"
+   ],
+   "cats": [
+    "shop",
+    "insure"
+   ],
+   "tags": [
+    "4대보험",
+    "소상공인",
+    "자영업",
+    "국민연금",
+    "고용보험"
    ]
   },
   {
@@ -383,6 +536,14 @@
    "regions": [],
    "situations": [
     "일자리 찾는 중"
+   ],
+   "cats": [
+    "job"
+   ],
+   "tags": [
+    "취업",
+    "실업",
+    "구직"
    ]
   },
   {
@@ -403,6 +564,14 @@
     "직장인",
     "가게 사장님",
     "일자리 찾는 중"
+   ],
+   "cats": [
+    "job"
+   ],
+   "tags": [
+    "학원",
+    "자격증",
+    "교육"
    ]
   },
   {
@@ -424,6 +593,13 @@
    "regions": [],
    "situations": [
     "일자리 찾는 중"
+   ],
+   "cats": [
+    "job"
+   ],
+   "tags": [
+    "취업",
+    "중년"
    ]
   },
   {
@@ -440,7 +616,15 @@
    "checked": "2026-12-28",
    "ages": [],
    "regions": [],
-   "situations": []
+   "situations": [],
+   "cats": [
+    "living"
+   ],
+   "tags": [
+    "버스",
+    "지하철",
+    "케이패스"
+   ]
   },
   {
    "id": "nps-low-income",
@@ -456,7 +640,13 @@
    "checked": "2026-12-28",
    "ages": [],
    "regions": [],
-   "situations": []
+   "situations": [],
+   "cats": [
+    "insure"
+   ],
+   "tags": [
+    "국민연금"
+   ]
   },
   {
    "id": "emergency-living",
@@ -472,7 +662,14 @@
    "checked": "2026-12-28",
    "ages": [],
    "regions": [],
-   "situations": []
+   "situations": [],
+   "cats": [
+    "living"
+   ],
+   "tags": [
+    "위기",
+    "생계비"
+   ]
   },
   {
    "id": "child-allowance",
@@ -491,6 +688,13 @@
    "regions": [],
    "situations": [
     "아이 키움"
+   ],
+   "cats": [
+    "baby"
+   ],
+   "tags": [
+    "육아",
+    "아기"
    ]
   },
   {
@@ -510,6 +714,13 @@
    "situations": [
     "아이 키움",
     "직장인"
+   ],
+   "cats": [
+    "baby"
+   ],
+   "tags": [
+    "돌보미",
+    "육아"
    ]
   },
   {
@@ -528,6 +739,13 @@
    "regions": [],
    "situations": [
     "아이 키움"
+   ],
+   "cats": [
+    "baby"
+   ],
+   "tags": [
+    "양육비",
+    "한부모"
    ]
   },
   {
@@ -546,6 +764,13 @@
    "regions": [],
    "situations": [
     "아이 키움"
+   ],
+   "cats": [
+    "baby"
+   ],
+   "tags": [
+    "이혼",
+    "양육비"
    ]
   },
   {
@@ -564,6 +789,13 @@
    "regions": [],
    "situations": [
     "아이 키움"
+   ],
+   "cats": [
+    "baby"
+   ],
+   "tags": [
+    "분유",
+    "아기"
    ]
   },
   {
@@ -582,6 +814,16 @@
    "regions": [],
    "situations": [
     "아이 키움"
+   ],
+   "cats": [
+    "school",
+    "baby"
+   ],
+   "tags": [
+    "교육비",
+    "초등학생",
+    "중학생",
+    "고등학생"
    ]
   },
   {
@@ -602,6 +844,13 @@
    "regions": [],
    "situations": [
     "부모님 모심"
+   ],
+   "cats": [
+    "senior"
+   ],
+   "tags": [
+    "노인",
+    "돌봄"
    ]
   },
   {
@@ -622,6 +871,13 @@
    "regions": [],
    "situations": [
     "부모님 모심"
+   ],
+   "cats": [
+    "senior"
+   ],
+   "tags": [
+    "노인",
+    "병원비"
    ]
   },
   {
@@ -643,6 +899,13 @@
    ],
    "situations": [
     "아이 키움"
+   ],
+   "cats": [
+    "baby"
+   ],
+   "tags": [
+    "산후조리원",
+    "출산"
    ]
   },
   {
@@ -664,6 +927,13 @@
    ],
    "situations": [
     "아이 키움"
+   ],
+   "cats": [
+    "baby"
+   ],
+   "tags": [
+    "산후조리원",
+    "출산"
    ]
   }
  ]
