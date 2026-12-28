@@ -1,0 +1,625 @@
+{
+ "updated": "2026-12-28",
+ "items": [
+  {
+   "id": "eitc-half-2026h2",
+   "name": "근로장려금 반기 신청(2026년 하반기분)",
+   "who": "일해서 번 근로소득만 있고 소득과 재산이 적은 가구가 대상이에요.",
+   "amount": "1년 기준으로 많아야 혼자 사는 가구 165만 원, 홑벌이 285만 원, 맞벌이 330만 원이에요.",
+   "start": "2027-03-01",
+   "end": "2027-03-15",
+   "endText": null,
+   "where": "홈택스(인터넷·휴대폰)나 전화 1544-9944에서 신청해요.",
+   "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238977",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": [
+    "직장인"
+   ]
+  },
+  {
+   "id": "eitc-child-2027",
+   "name": "근로장려금·자녀장려금 정기 신청",
+   "who": "일하지만 소득과 재산이 적은 가구가 대상이에요. 가게 사장님도 신청 대상에 들어가요.",
+   "amount": "근로장려금은 가구에 따라 많아야 165만·285만·330만 원, 자녀장려금은 18세 미만 자녀 한 명에 50만~100만 원이에요.",
+   "start": "2027-05-01",
+   "end": "2027-05-31",
+   "endText": null,
+   "where": "홈택스(인터넷·휴대폰)나 전화 1544-9944에서 신청해요.",
+   "url": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1354576",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": [
+    "직장인",
+    "가게 사장님",
+    "아이 키움"
+   ]
+  },
+  {
+   "id": "kosaf-2027-1-first",
+   "name": "국가장학금 2027년 1학기 1차 신청",
+   "who": "2027년 1학기에 대학에 다닐 신입생·재학생·편입생·복학생이 신청 대상이에요.",
+   "amount": "소득 구간에 따라 한 학기 50만 원(라 구간)부터 등록금 전액까지예요. 가장 높은 마 구간은 지원이 없어요.",
+   "start": "2026-11-24",
+   "end": "2027-01-07",
+   "endText": null,
+   "where": "한국장학재단 누리집(www.kosaf.go.kr)이나 휴대폰 앱에서 신청해요. 마지막 날은 오후 6시까지예요.",
+   "url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&seqNo=21553",
+   "checked": "2026-12-28",
+   "ages": [
+    "10대",
+    "20대",
+    "30대"
+   ],
+   "regions": [],
+   "situations": []
+  },
+  {
+   "id": "farm-startup-scholarship-2027-1",
+   "name": "청년창업농장학금 2027년 1학기",
+   "who": "만 40세 미만(1987년 1월 1일 이후 출생) 대학생 가운데 농업·식품 쪽에서 일할 사람이 대상이에요. 일반대학은 3·4학년, 전문대학은 1학년 2학기부터예요.",
+   "amount": "등록금 전액과 학업장려금 250만 원이에요. 졸업한 뒤 장학금을 받은 기간만큼 농업·식품 분야에서 일해야 해요.",
+   "start": "2026-12-01",
+   "end": "2027-01-05",
+   "endText": null,
+   "where": "농어촌희망재단 누리집(www.rhof.or.kr)에서 신청해요. 마지막 날은 오후 5시까지예요.",
+   "url": "https://www.mafra.go.kr/bbs/home/792/582409/artclView.do?layout=unknown",
+   "checked": "2026-12-28",
+   "ages": [
+    "10대",
+    "20대",
+    "30대"
+   ],
+   "regions": [],
+   "situations": []
+  },
+  {
+   "id": "seoul-youth-ai-2027",
+   "name": "서울시 청년 AI 성장권 지원사업",
+   "who": "주민등록상 서울에 사는 19~29세 청년(1998~2008년생)이 대상이에요.",
+   "amount": "돈을 내야 쓰는 AI 서비스와 교육을 2027년 2월부터 12개월 동안 무료로 써요. 50만 명을 뽑아요.",
+   "start": "2027-01-04",
+   "end": "2027-01-29",
+   "endText": null,
+   "where": "청년몽땅정보통 누리집에서 신청해요. 마지막 날은 오후 5시까지예요.",
+   "url": "https://mediahub.seoul.go.kr/archives/2020396",
+   "checked": "2026-12-28",
+   "ages": [
+    "10대",
+    "20대"
+   ],
+   "regions": [
+    "서울"
+   ],
+   "situations": []
+  },
+  {
+   "id": "nps-first-premium",
+   "name": "청년 생애 첫 연금보험료 지원",
+   "who": "국민연금을 낸 적이 없는 2009년생부터의 청년이 대상이에요. 만 18세부터 신청하고, 부모님이 대신 신청해도 돼요.",
+   "amount": "첫 한 달 치 국민연금 보험료(4만 1천 원)를 나라가 내 줘요.",
+   "start": "2026-10-01",
+   "end": null,
+   "endText": "2009년생은 2026년 10월 1일부터 미리 신청을 받고 있어요. 만 18세부터 26세 사이에 신청하면 돼요",
+   "where": "국민연금공단 지사, 누리집, 휴대폰 앱에서 신청해요.",
+   "url": "https://www.nps.or.kr/pnsgdnc/nscvrgdata/getOHAE0002M1.do?menuId=MN24000898&pstId=ZZ202600000000001092",
+   "checked": "2026-12-28",
+   "ages": [
+    "10대"
+   ],
+   "regions": [],
+   "situations": []
+  },
+  {
+   "id": "first-meeting-voucher",
+   "name": "첫만남이용권",
+   "who": "태어난 지 2년이 넘지 않은, 출생신고를 마친 아이가 있는 집이 대상이에요.",
+   "amount": "첫째 200만 원, 둘째부터 300만 원을 카드 포인트로 줘요(2026년 기준). 2027년 1~6월에 태어난 아이는 7월에 새 제도로 바뀐 뒤 차액을 한꺼번에 더 줘요.",
+   "start": null,
+   "end": null,
+   "endText": "태어난 날부터 2년 안에 신청해요. 2027년 1월 21일부터는 신청하지 않아도 줘요",
+   "where": "읍·면·동 행정복지센터, 복지로, 정부24에서 신청해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004656&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": [
+    "아이 키움"
+   ]
+  },
+  {
+   "id": "parent-benefit",
+   "name": "부모급여",
+   "who": "만 2세가 안 된 아이(0~23개월)를 키우는 집이 대상이에요.",
+   "amount": "집에서 키우면 0세 한 달 100만 원, 1세 한 달 50만 원이에요(2026년 기준). 2027년 7월에 새 제도로 바뀔 예정이에요.",
+   "start": null,
+   "end": null,
+   "endText": "2027년 1월 20일까지 태어난 아이는 태어난 날을 넣어 60일 안에 신청해야 태어난 달 것부터 줘요. 1월 21일부터 태어난 아이는 신청하지 않아도 줘요",
+   "where": "읍·면·동 행정복지센터나 복지로에서 신청해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004657&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": [
+    "아이 키움"
+   ]
+  },
+  {
+   "id": "newborn-care-helper",
+   "name": "산모·신생아 건강관리 지원사업",
+   "who": "아이를 낳는 집 가운데 소득이 기준 중위소득의 150% 이하이거나 기초생활·차상위 가구가 대상이에요. 소득이 넘어도 지역에 따라 되는 경우가 있어요.",
+   "amount": "집으로 건강관리사가 와요. 한 아이 기준 첫째 10일, 둘째부터 15일이 표준이에요(2026년 기준).",
+   "start": null,
+   "end": null,
+   "endText": "출산 예정일 40일 전부터 낳은 뒤 60일까지 신청해요",
+   "where": "보건소나 복지로에서 신청해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001188&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": [
+    "아이 키움"
+   ]
+  },
+  {
+   "id": "basic-pension",
+   "name": "기초연금",
+   "who": "만 65세 이상이고 소득과 재산이 나라가 정한 금액 이하인 분이 대상이에요. 2026년 기준은 혼자 월 247만 원, 부부 월 395만 2천 원이에요.",
+   "amount": "2026년 기준연금액은 한 달 34만 9,700원이에요. 사람에 따라 줄어들 수 있어요.",
+   "start": null,
+   "end": null,
+   "endText": "만 65세 생일이 있는 달의 한 달 전 1일부터 언제든지 신청",
+   "where": "읍·면·동 주민센터, 국민연금공단 지사, 복지로에서 신청해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001164&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [
+    "60대 이상"
+   ],
+   "regions": [],
+   "situations": [
+    "부모님 모심"
+   ]
+  },
+  {
+   "id": "parental-leave-pay",
+   "name": "육아휴직 급여",
+   "who": "육아휴직을 30일 이상 쓴 직장인 가운데 고용보험에 든 기간이 모두 180일 이상인 사람이 대상이에요.",
+   "amount": "평소 월급(통상임금)의 80~100%예요. 한 달에 많아야 250만 원, 적어도 70만 원이에요(2026년 기준).",
+   "start": null,
+   "end": null,
+   "endText": "휴직을 시작한 뒤 1개월부터, 휴직이 끝난 뒤 12개월 안에 신청해요",
+   "where": "고용센터나 고용24(www.work24.go.kr)에서 신청해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003226&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": [
+    "직장인",
+    "아이 키움"
+   ]
+  },
+  {
+   "id": "birth-pay-uninsured",
+   "name": "고용보험 미적용자 출산급여",
+   "who": "일해서 돈을 벌지만 고용보험의 출산휴가 급여를 못 받는 엄마가 대상이에요. 직원 없이 혼자 하는 사장님과 프리랜서도 들어가요.",
+   "amount": "모두 150만 원(한 달 50만 원씩 석 달 치)이에요(2026년 기준).",
+   "start": null,
+   "end": null,
+   "endText": "아이를 낳은 날부터 1년 안에 신청해요",
+   "where": "고용센터 방문·우편이나 고용24(www.work24.go.kr)에서 신청해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000838&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": [
+    "직장인",
+    "가게 사장님",
+    "아이 키움"
+   ]
+  },
+  {
+   "id": "pregnancy-medical-voucher",
+   "name": "임신·출산 진료비 지원(국민행복카드)",
+   "who": "임신했거나 아이를 낳은 건강보험 가입자와 그 가족으로 등록된 사람이 대상이에요.",
+   "amount": "임신 한 번에 100만 원, 쌍둥이 이상은 140만 원부터예요(2026년 기준).",
+   "start": null,
+   "end": null,
+   "endText": "원문에 신청 마감일은 없어요. 포인트는 분만 예정일(낳은 날)부터 2년까지만 써요",
+   "where": "국민건강보험공단 지사나 누리집, 카드사, 복지로, 정부24에서 신청해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006313&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": [
+    "아이 키움"
+   ]
+  },
+  {
+   "id": "farm-food-voucher-2027",
+   "name": "농식품 바우처",
+   "who": "생계급여를 받는 가구 가운데 임산부, 영유아, 아동, 34세 이하 청년이 있는 집이 대상이에요.",
+   "amount": "2027년 기준 한 달에 1인 가구 5만 원, 4인 가구 12만 5천 원이에요.",
+   "start": "2026-12-21",
+   "end": "2027-12-10",
+   "endText": null,
+   "where": "주소지 행정복지센터, 농식품 바우처 누리집, 전화(1551-0857)로 신청해요.",
+   "url": "https://www.mafra.go.kr/bbs/home/792/582672/artclView.do",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": []
+  },
+  {
+   "id": "seoul-job-2027",
+   "name": "서울 매력일자리(공공형)",
+   "who": "취업하려는 만 18세 이상 서울시민 가운데 지금 일자리가 없는 사람이 대상이에요.",
+   "amount": "시급 1만 2,757원이에요. 하루 종일 일하면 한 달에 세금 떼기 전 약 267만 원이에요.",
+   "start": "2027-01-04",
+   "end": "2027-01-08",
+   "endText": null,
+   "where": "서울시 일자리포털(job.seoul.go.kr)에서 모집 내용을 확인해요.",
+   "url": "https://news.seoul.go.kr/economy/archives/575685",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [
+    "서울"
+   ],
+   "situations": [
+    "일자리 찾는 중"
+   ]
+  },
+  {
+   "id": "kosaf-2027-1-second",
+   "name": "2027년 1학기 국가장학금 2차 신청",
+   "who": "신입생, 편입생, 재입학생, 복학생이 대상이에요. 재학생은 1차 신청이 원칙이고, 2차는 재학 중 두 번까지만 구제돼요.",
+   "amount": "소득 구간에 따라 한 학기 50만 원(라 구간)부터 등록금 전액까지예요. 가장 높은 마 구간은 지원이 없어요.",
+   "start": "2027-02-02",
+   "end": "2027-03-16",
+   "endText": null,
+   "where": "한국장학재단 누리집(www.kosaf.go.kr)이나 휴대폰 앱에서 신청해요. 마지막 날은 오후 6시까지예요.",
+   "url": "https://www.kosaf.go.kr/ko/faq.do?ctgrId1=NODE0000001494&page=10&ttab1=0&ttab2=null",
+   "checked": "2026-12-28",
+   "ages": [
+    "10대",
+    "20대",
+    "30대"
+   ],
+   "regions": [],
+   "situations": []
+  },
+  {
+   "id": "forest-voucher-2027h1",
+   "name": "산림복지서비스이용권(2027년 상반기)",
+   "who": "기초생활수급자, 장애(아동)수당이나 장애인연금을 받는 사람, 차상위계층, 한부모가족이 대상이에요.",
+   "amount": "한 사람에 10만 원이에요. 사업계획에 따라 바뀔 수 있어요.",
+   "start": "2026-12-08",
+   "end": "2027-01-07",
+   "endText": null,
+   "where": "이용권 누리집(www.forestcard.or.kr)이나 우편으로 신청해요. 마지막 날은 오후 2시까지예요.",
+   "url": "https://www.forestcard.or.kr/",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": []
+  },
+  {
+   "id": "seoul-owner-employment-insurance",
+   "name": "서울시 소상공인 고용보험료 지원",
+   "who": "사장님 본인이 드는 \"자영업자 고용보험\"에 가입한 서울 소상공인이 대상이에요.",
+   "amount": "낸 보험료의 20%를 최대 5년 동안 돌려줘요(2026년 안내 기준).",
+   "start": null,
+   "end": null,
+   "endText": "해마다 3월~12월에 수시로 받아요. 예산이 다 쓰이면 일찍 끝나요",
+   "where": "서울신용보증재단 누리집(www.seoulsbdc.or.kr)에서 신청해요.",
+   "url": "https://news.seoul.go.kr/economy/archives/568900",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [
+    "서울"
+   ],
+   "situations": [
+    "가게 사장님"
+   ]
+  },
+  {
+   "id": "durunuri",
+   "name": "두루누리 사회보험료 지원",
+   "who": "직원이 10명 미만인 가게의 사장님과, 월급이 270만 원 미만이면서 최근 1년 안에 사회보험에 든 적이 없는 직원이 대상이에요(2026년 기준).",
+   "amount": "사장님과 직원이 내는 고용보험료와 국민연금 보험료의 80%예요(2026년 기준).",
+   "start": null,
+   "end": null,
+   "endText": "원문에 정해진 마감일이 없어요. 신청 전에 한 번 더 확인하세요",
+   "where": "4대사회보험 정보연계센터 누리집이나 국민연금공단·근로복지공단 지사에서 신청해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000095&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": [
+    "가게 사장님",
+    "직장인"
+   ]
+  },
+  {
+   "id": "job-seeker-support",
+   "name": "국민취업지원제도",
+   "who": "일자리를 찾는 15~69세 가운데 소득과 재산이 기준보다 적은 사람이 대상이에요. 청년은 기준이 더 넓어요.",
+   "amount": "Ⅰ유형은 구직활동을 하면 한 달 60만~100만 원을 최대 6개월 줘요(2026년 기준).",
+   "start": null,
+   "end": null,
+   "endText": "원문에 정해진 마감일이 없어요. 신청 전에 한 번 더 확인하세요",
+   "where": "고용센터나 고용24(www.work24.go.kr)에서 신청해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003245&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": [
+    "일자리 찾는 중"
+   ]
+  },
+  {
+   "id": "training-card",
+   "name": "국민내일배움카드",
+   "who": "일이나 기술을 배우려는 75세 미만 국민이 대상이에요. 공무원, 한 해 매출 4억 원 이상인 사장님 등은 빠져요.",
+   "amount": "훈련비로 5년 동안 300만~500만 원까지 도와줘요. 훈련비의 45~100%를 대 줘요(2026년 기준).",
+   "start": null,
+   "end": null,
+   "endText": "원문에 정해진 마감일이 없어요. 신청 전에 한 번 더 확인하세요",
+   "where": "고용센터나 고용24(www.work24.go.kr)에서 신청해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006229&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": [
+    "직장인",
+    "가게 사장님",
+    "일자리 찾는 중"
+   ]
+  },
+  {
+   "id": "midlife-career",
+   "name": "중장년 경력지원제",
+   "who": "50~65세이고 지금 일자리가 없으며, 자격증을 땄거나 직업훈련을 마친 사람이 대상이에요.",
+   "amount": "1~3개월 일을 배우는 동안 참여수당이 한 달에 많아야 150만 원이에요(2026년 기준).",
+   "start": null,
+   "end": null,
+   "endText": "원문에 정해진 마감일이 없어요. 신청 전에 한 번 더 확인하세요",
+   "where": "고용센터, 중장년내일센터, 고용24(www.work24.go.kr)에서 신청해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005852&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [
+    "50대",
+    "60대 이상"
+   ],
+   "regions": [],
+   "situations": [
+    "일자리 찾는 중"
+   ]
+  },
+  {
+   "id": "transit-card",
+   "name": "모두의카드(K-패스) 교통비 환급",
+   "who": "버스나 지하철을 한 달에 15번 이상 타는 만 19세 이상이 대상이에요. 2026년 12월부터는 만 13~18세 청소년도 쓸 수 있어요.",
+   "amount": "쓴 교통비의 20~53.3%를 돌려주거나, 기준 금액을 넘게 쓴 돈을 돌려줘요. 둘 중 큰 쪽으로 계산해요. 청소년은 20%예요(2026년 기준).",
+   "start": null,
+   "end": null,
+   "endText": "원문에 정해진 마감일이 없어요. 신청 전에 한 번 더 확인하세요",
+   "where": "카드사에서 모두의카드를 만든 뒤 모두의카드 앱이나 누리집에서 회원가입과 등록을 해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005440&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": []
+  },
+  {
+   "id": "nps-low-income",
+   "name": "국민연금 저소득 지역가입자 보험료 지원",
+   "who": "국민연금을 직접 내는 지역가입자 가운데 재산과 소득이 적은 사람이 대상이에요. 재산 과세표준 6억 원 미만, 종합소득 한 해 1,680만 원 미만이 기준이에요(2026년 기준).",
+   "amount": "국민연금 보험료의 50%를 평생 최대 12개월 동안 깎아 줘요(2026년 기준).",
+   "start": null,
+   "end": null,
+   "endText": "원문에 정해진 마감일이 없어요. 신청 전에 한 번 더 확인하세요",
+   "where": "국민연금공단 지사나 누리집(www.nps.or.kr)에서 신청해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006263&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": []
+  },
+  {
+   "id": "emergency-living",
+   "name": "긴급복지 생계지원",
+   "who": "실직, 폐업, 큰 병 같은 일로 갑자기 생활이 어려워진 집 가운데 소득과 재산이 기준보다 적은 집이 대상이에요.",
+   "amount": "한 달에 1인 가구 78만 3천 원, 4인 가구 199만 4,600원이에요(2026년 기준).",
+   "start": null,
+   "end": null,
+   "endText": "원문에 정해진 마감일이 없어요. 신청 전에 한 번 더 확인하세요",
+   "where": "보건복지상담센터(129)에 전화해 도움을 요청해요. 이웃이나 가족이 대신 알려도 돼요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003180&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": []
+  },
+  {
+   "id": "child-allowance",
+   "name": "아동수당",
+   "who": "2027년에는 만 10세가 안 된 아이가 대상이에요. 2017년에 태어난 아이는 생일이 지나도 2027년 12월 치까지 받아요.",
+   "amount": "아이 한 명에 한 달 10만~13만 원이에요(2026년 기준). 2027년 7월부터 제도가 바뀔 예정이에요.",
+   "start": null,
+   "end": null,
+   "endText": "2027년 1월 20일까지 태어난 아이는 태어난 날을 넣어 60일 안에 신청해야 태어난 달 것부터 줘요. 1월 21일부터 태어난 아이는 신청하지 않아도 줘요",
+   "where": "읍·면·동 주민센터나 복지로(www.bokjiro.go.kr)에서 신청해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001171&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": [
+    "아이 키움"
+   ]
+  },
+  {
+   "id": "childcare-visit",
+   "name": "아이돌봄서비스",
+   "who": "맞벌이 등으로 12세 이하 아이를 돌볼 사람이 없는 집이 대상이에요. 소득이 기준 중위소득 250% 이하여야 해요.",
+   "amount": "아이돌보미 이용료 일부를 나라가 내 줘요. 소득에 따라 달라요(2026년 기준).",
+   "start": null,
+   "end": null,
+   "endText": "원문에 정해진 마감일이 없어요. 신청 전에 한 번 더 확인하세요",
+   "where": "복지로(www.bokjiro.go.kr)에서 신청해요. 문의는 1577-8136이에요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000024&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": [
+    "아이 키움",
+    "직장인"
+   ]
+  },
+  {
+   "id": "single-parent",
+   "name": "한부모가족 아동양육비",
+   "who": "18세 미만 아이를 혼자 키우는 집 가운데 소득이 기준 중위소득 65% 이하인 집이 대상이에요.",
+   "amount": "아이 한 명에 한 달 23만 원이에요(2026년 기준).",
+   "start": null,
+   "end": null,
+   "endText": "원문에 정해진 마감일이 없어요. 신청 전에 한 번 더 확인하세요",
+   "where": "주민센터나 복지로(www.bokjiro.go.kr)에서 신청해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001068&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": [
+    "아이 키움"
+   ]
+  },
+  {
+   "id": "child-support-advance",
+   "name": "양육비 선지급",
+   "who": "전 배우자 등에게서 양육비를 석 달 동안 또는 세 번 이상 못 받고 있는, 만 18세 이하 아이를 키우는 부모가 대상이에요. 소득이 기준 중위소득 150% 이하여야 해요.",
+   "amount": "아이 한 명에 한 달 20만 원이에요(2026년 기준).",
+   "start": null,
+   "end": null,
+   "endText": "원문에 정해진 마감일이 없어요. 신청 전에 한 번 더 확인하세요",
+   "where": "양육비이행관리원 누리집(www.childsupport.or.kr)이나 우편으로 신청해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005856&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": [
+    "아이 키움"
+   ]
+  },
+  {
+   "id": "diaper-formula",
+   "name": "저소득층 기저귀·조제분유 지원",
+   "who": "만 2세 미만 아기가 있는 기초생활수급, 차상위, 한부모 가구 등이 대상이에요.",
+   "amount": "한 달에 기저귀 9만 원, 조제분유 11만 원이에요(2026년 기준). 분유는 조건이 따로 있어요.",
+   "start": null,
+   "end": null,
+   "endText": "원문에 정해진 마감일이 없어요. 신청 전에 한 번 더 확인하세요",
+   "where": "보건소, 주민센터, 복지로(www.bokjiro.go.kr)에서 신청해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000092&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": [
+    "아이 키움"
+   ]
+  },
+  {
+   "id": "education-benefit",
+   "name": "교육급여",
+   "who": "소득이 기준 중위소득 50% 이하인 집의 초·중·고등학생이 대상이에요.",
+   "amount": "한 해에 한 번 초등학생 50만 2천 원, 중학생 69만 9천 원, 고등학생 86만 원이에요(2026년 기준).",
+   "start": null,
+   "end": null,
+   "endText": "원문에 정해진 마감일이 없어요. 신청 전에 한 번 더 확인하세요",
+   "where": "행정복지센터, 복지로, 교육비원클릭 누리집에서 신청해요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001089&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [],
+   "situations": [
+    "아이 키움"
+   ]
+  },
+  {
+   "id": "elder-care",
+   "name": "노인맞춤돌봄서비스",
+   "who": "돌봄이 필요한 65세 이상 가운데 기초생활수급자, 차상위계층, 기초연금을 받는 분이 대상이에요.",
+   "amount": "돈이 아니라 안전 확인, 일상생활 돕기 같은 돌봄을 줘요. 내용은 사람마다 달라요.",
+   "start": null,
+   "end": null,
+   "endText": "원문에 정해진 마감일이 없어요. 신청 전에 한 번 더 확인하세요",
+   "where": "주소지 행정복지센터나 복지로(www.bokjiro.go.kr)에서 신청해요. 가족이 대신 신청해도 돼요.",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003191&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [
+    "60대 이상"
+   ],
+   "regions": [],
+   "situations": [
+    "부모님 모심"
+   ]
+  },
+  {
+   "id": "dementia-test-cost",
+   "name": "치매검사비 지원",
+   "who": "병원에서 치매 검사가 필요한 만 60세 이상 가운데 소득이 기준 중위소득 120% 이하인 분이 대상이에요.",
+   "amount": "진단검사는 15만 원, 감별검사는 병원에 따라 8만 원이나 11만 원까지예요(2026년 기준).",
+   "start": null,
+   "end": null,
+   "endText": "원문에 정해진 마감일이 없어요. 신청 전에 한 번 더 확인하세요",
+   "where": "주소지 치매안심센터에 문의해요(1899-9988).",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005004&wlfareInfoReldBztpCd=01",
+   "checked": "2026-12-28",
+   "ages": [
+    "60대 이상"
+   ],
+   "regions": [],
+   "situations": [
+    "부모님 모심"
+   ]
+  },
+  {
+   "id": "gyeonggi-postnatal-2026births",
+   "name": "경기도 산후조리비(2026년에 태어난 아기)",
+   "who": "2026년에 태어난 아기가 있고, 태어난 날과 신청하는 날 모두 경기도에 사는 집이 대상이에요. 2027년에 태어난 아기는 신청이 안 돼요.",
+   "amount": "아기 한 명에 50만 원이에요. 지역화폐로 줘요.",
+   "start": null,
+   "end": null,
+   "endText": "아기가 태어난 날부터 12개월 안에 신청해요",
+   "where": "주민센터나 경기민원24에서 신청해요.",
+   "url": "https://gg24.gg.go.kr/svcreqst/selectSvcReqst.do?svc_seq=803",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [
+    "경기"
+   ],
+   "situations": [
+    "아이 키움"
+   ]
+  },
+  {
+   "id": "seoul-postnatal",
+   "name": "서울형 산후조리경비",
+   "who": "아이를 낳은 엄마가 신청하는 날까지 서울에 90일 이상 살았고, 아기를 서울에 출생신고한 집이 대상이에요.",
+   "amount": "첫째 100만 원, 둘째 120만 원, 셋째부터 150만 원이에요.",
+   "start": null,
+   "end": null,
+   "endText": "아이를 낳은 날부터 180일 안에 신청해요",
+   "where": "탄생육아 몽땅정보통 누리집(umppa.seoul.go.kr)에서 신청해요.",
+   "url": "https://seoul-agi.seoul.go.kr/postpartum-care",
+   "checked": "2026-12-28",
+   "ages": [],
+   "regions": [
+    "서울"
+   ],
+   "situations": [
+    "아이 키움"
+   ]
+  }
+ ]
+}
