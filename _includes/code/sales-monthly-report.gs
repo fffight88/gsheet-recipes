@@ -1,4 +1,4 @@
-// 매출 장부 시트를 매월 1일 아침, 지난달 요약 메일로 받기 (AI다해드림 레시피)
+// 매출 장부 시트를 매월 1일 아침, 지난달 요약 메일로 받기 (AI다해드림)
 // 설치: 장부 시트 → 확장 프로그램 → Apps Script → 새 스크립트 파일에 붙여 넣기 → setupSalesReportTrigger 한 번 실행
 const SALESREPORT_CONFIG = {
   shopName: '○○상회',

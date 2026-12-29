@@ -1,4 +1,4 @@
-// 주문 폼 응답을 매일 아침 품목별로 모아 사장님께 메일로 보내기 (AI다해드림 레시피)
+// 주문 폼 응답을 매일 아침 품목별로 모아 사장님께 메일로 보내기 (AI다해드림)
 // 설치: 응답 시트 → 확장 프로그램 → Apps Script → 새 스크립트 파일에 붙여 넣기 → setupSummaryTrigger 한 번 실행
 const SUMMARY_CONFIG = {
   shopName: '○○상회',
