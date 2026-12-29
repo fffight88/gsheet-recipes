@@ -14,6 +14,7 @@ excerpt: AI다해드림의 글과 코드는 AI(Claude)가 씁니다. 코드를 �
 | 예약을 받을 때마다 확인 문자를 보낸다 | [구글폼 예약 확인 메일 자동 발송]({{ '/booking-form-auto-confirm/' | relative_url }}) |
 | 같은 시간에 예약이 겹친다 | [겹친 예약 찾기]({{ '/double-booking-countifs/' | relative_url }}) |
 | 손님이 예약을 잊고 안 온다 | [예약 전날 알림 메일 보내기]({{ '/booking-reminder/' | relative_url }}) |
+| 취소가 나면 대기 손님에게 차례로 연락한다 | [대기 손님을 자동으로 확정하기]({{ '/booking-waitlist/' | relative_url }}) |
 | 이번 달 예약이 얼마나 되는지 모르겠다 | [월별 예약 현황표와 차트]({{ '/booking-monthly-dashboard/' | relative_url }}) |
 | 주문을 품목별로 다시 센다 | [주문을 품목별로 자동 집계하기]({{ '/order-daily-summary/' | relative_url }}) |
 | 알바 근무시간을 손으로 더한다 | [근무시간 계산하기]({{ '/alba-hours-sumif/' | relative_url }}) |
