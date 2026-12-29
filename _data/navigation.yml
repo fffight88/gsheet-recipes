@@ -1,5 +1,5 @@
 main:
-  - title: "레시피"
+  - title: "방법 모음"
     url: /
   - title: "코드 만들기"
     url: /generator/

@@ -9,7 +9,7 @@ excerpt: 가게 이름, 정원, 폼 질문만 넣으면 구글폼 예약 확정�
 
 - 입력한 내용은 이 브라우저 안에서만 쓰이고 어디로도 전송되지 않습니다.
 - **2026-12-08**부터 만들어지는 코드는 보안 수정이 들어간 코드예요(손님이 적은 글을 글자 그대로 적기, 이메일 칸에 주소 하나만 받기, 지난 날짜 예약은 `확인 필요`로). 그 전에 여기서 받은 코드는 다시 만들어 통째로 바꿔 주세요. 무엇이 문제였는지는 [1편 글]({{ '/booking-form-auto-confirm/' | relative_url }}) 맨 위 공지에 적었습니다.
-- 붙여 넣는 방법은 [예약 확정·대기 메일 레시피]({{ '/booking-form-auto-confirm/' | relative_url }})의 2단계부터 따라 하세요.
+- 붙여 넣는 방법은 [예약 확정·대기 메일 글]({{ '/booking-form-auto-confirm/' | relative_url }})의 2단계부터 따라 하세요.
 
 <style>
 .gen label{display:block;font-weight:600;margin:14px 0 4px}.gen input[type=text],.gen input[type=number],.gen input[type=email]{width:100%;max-width:420px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:16px}
@@ -67,7 +67,7 @@ excerpt: 가게 이름, 정원, 폼 질문만 넣으면 구글폼 예약 확정�
 <h2>만들어진 코드</h2>
 <button type="button" id="g-copy">코드 복사</button> <small id="g-copied"></small>
 <pre id="g-code"></pre>
-<p>다음 순서: 응답 시트에서 <strong>확장 프로그램 → Apps Script</strong>를 열고, 있던 내용을 지운 뒤 붙여 넣으세요. 그다음 <code>setupTrigger</code>를 한 번 실행하면 됩니다.<span id="g-rem-next" style="display:none"> 전날 알림을 켰으면 <code>setupReminderTrigger</code>도 한 번 실행하세요.</span><span id="g-wait-next" style="display:none"> 대기 손님 올리기를 켰으면 <code>setupWaitlistTrigger</code>도 한 번 실행하세요. 오래된 대기 줄은 그 전에 정리해 두세요.<span id="g-wait-cal" style="display:none"> 대기에서 올라간 예약은 캘린더에 저절로 들어가지 않으니 <code>syncCalendar</code>를 실행해 맞춰 주세요.</span></span> 화면은 <a href="{{ '/booking-form-auto-confirm/' | relative_url }}">레시피 글</a>에 있습니다.</p>
+<p>다음 순서: 응답 시트에서 <strong>확장 프로그램 → Apps Script</strong>를 열고, 있던 내용을 지운 뒤 붙여 넣으세요. 그다음 <code>setupTrigger</code>를 한 번 실행하면 됩니다.<span id="g-rem-next" style="display:none"> 전날 알림을 켰으면 <code>setupReminderTrigger</code>도 한 번 실행하세요.</span><span id="g-wait-next" style="display:none"> 대기 손님 올리기를 켰으면 <code>setupWaitlistTrigger</code>도 한 번 실행하세요. 오래된 대기 줄은 그 전에 정리해 두세요.<span id="g-wait-cal" style="display:none"> 대기에서 올라간 예약은 캘린더에 저절로 들어가지 않으니 <code>syncCalendar</code>를 실행해 맞춰 주세요.</span></span> 화면은 <a href="{{ '/booking-form-auto-confirm/' | relative_url }}">설명 글</a>에 있습니다.</p>
 </div>
 </div>
 

@@ -5,7 +5,7 @@
 {%- endcomment -%}
 {%- assign rr_posts = site.posts | reverse -%}
 <aside class="related-recipes" aria-labelledby="related-recipes-title">
-<h2 id="related-recipes-title">관련 레시피</h2>
+<h2 id="related-recipes-title">함께 보면 좋은 글</h2>
 <ul>
 {%- for rr in rr_posts -%}
 {%- if rr.url == page.url or rr.hidden -%}{%- continue -%}{%- endif %}

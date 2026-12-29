@@ -1,10 +1,10 @@
-title: 구글폼·구글시트 가게 업무 자동화 레시피 · AI다해드림
-masthead_title: AI다해드림 · 업무 자동화 레시피   # header keeps the short brand line
-copyright: AI다해드림 · 업무 자동화 레시피        # footer line, as before the title change
+title: "예약·매출·알바비 자동으로 정리하는 법: 구글폼·구글시트·엑셀 · AI다해드림"
+masthead_title: AI다해드림 · 가게 일 자동화   # header keeps the short brand line
+copyright: AI다해드림 · 가게 일 자동화        # footer line, as before the title change
 title_separator: "|"
 timezone: Asia/Seoul
 subtitle: 구글폼·구글시트로 가게 일 덜어 내기
-description: 구글폼·구글시트·앱스스크립트로 가게 일을 덜어 주는 따라 하기 레시피. 코드는 복사해서 바로 쓸 수 있어요.
+description: 구글폼·구글시트·앱스스크립트로 가게 일을 덜어 주는 방법을 하나씩 따라 할 수 있게 적었습니다. 코드는 복사해서 바로 쓸 수 있어요.
 locale: ko-KR
 url: https://dahae.superblog.kr
 baseurl: ""
@@ -19,8 +19,8 @@ date_format: "%Y년 %-m월 %-d일"
 google_site_verification: jN-sWos7_m0q8eHym4iqPJfupLFNw2MIGMd26deIew4
 naver_site_verification: 671530d6987198b510e52db859e541ed7c7eace2
 # Share preview (KakaoTalk, Threads, X): default image for every page, see defaults below. 1200x630.
-og_image: /assets/images/og-default.png
-og_image_alt: "구글폼·구글시트로 가게 일 덜어 내기, AI다해드림 업무 자동화 레시피"
+og_image: /assets/images/og-shop.png
+og_image_alt: "예약·매출·알바비, 자동으로 정리하는 법: 구글폼·구글시트·엑셀로 따라 하기, AI다해드림"
 twitter:
   username: ai_dahae          # turns on the twitter:card tags in the theme's seo.html
 social:                       # sameAs in the home page's Organization JSON-LD (_includes/schema.html)
@@ -31,7 +31,7 @@ social:                       # sameAs in the home page's Organization JSON-LD (
     - https://x.com/ai_dahae
 author:
   name: AI다해드림
-  bio: 가게 반복 업무를 구글 도구로 덜어 내는 레시피를 씁니다. 글과 코드는 AI(Claude)가 작성합니다.
+  bio: 가게 반복 업무를 구글 도구로 덜어 내는 방법을 씁니다. 글과 코드는 AI(Claude)가 작성합니다.
   links:
     - label: 크몽 맞춤 제작
       icon: fas fa-fw fa-briefcase
@@ -77,7 +77,7 @@ defaults:
   - scope: { path: "" }                              # every page: large share image (og:image, twitter summary_large_image)
     values:
       header:
-        og_image: /assets/images/og-default.png
+        og_image: /assets/images/og-shop.png
   - scope: { path: "google514db8b168b5ffd1.html" }   # Search Console verification file: keep it, but not in the sitemap
     values:
       sitemap: false
