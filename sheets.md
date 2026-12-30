@@ -21,7 +21,7 @@ excerpt: "알바 급여, 회원 관리, 재고, 견적서, 간이과세자 부�
 
 날짜와 출근·퇴근 시간을 적으면 그날에 맞는 시급을 골라 알바마다 급여를 더해 줍니다. 2026년 12월 31일까지는 10,320원, 2027년 1월 1일부터는 10,700원으로 계산하고, 쉰 시간도 빼요. 주휴수당은 들어 있지 않습니다.
 
-<img src="{{ '/assets/images/alba-pay-2027/04-form-hours.webp' | relative_url }}" alt="알바 급여 양식의 예시 탭. 이름, 날짜, 출근, 퇴근을 적으면 근무시간, 시급, 하루 급여가 나오고 오른쪽에 사람별 합계가 있다" width="760" height="116" loading="lazy">
+<img src="{{ '/assets/images/alba-pay-2027/00-result.webp' | relative_url }}" alt="알바 급여표. 12월 31일까지 네 줄은 시급이 10,320이고 1월 1일부터 세 줄은 10,700이다. 오른쪽에 사람별 합계가 있다" width="760" height="147" loading="lazy">
 
 <p><a class="btn btn--primary" href="{{ '/assets/files/alba-pay-2027.xlsx' | relative_url }}" download>알바 급여 양식 내려받기 (xlsx, 36KB)</a></p>
 
