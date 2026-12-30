@@ -18,6 +18,7 @@ excerpt: AI다해드림의 글과 코드는 AI(Claude)가 씁니다. 코드를 �
 | 이번 달 예약이 얼마나 되는지 모르겠다 | [월별 예약 현황표와 차트]({{ '/booking-monthly-dashboard/' | relative_url }}) |
 | 주문을 품목별로 다시 센다 | [주문을 품목별로 자동 집계하기]({{ '/order-daily-summary/' | relative_url }}) |
 | 알바 근무시간을 손으로 더한다 | [근무시간 계산하기]({{ '/alba-hours-sumif/' | relative_url }}) |
+| 회원권이 언제 끝나는지 명단을 훑는다 | [회원 관리 양식 내려받기]({{ '/member-sheet/' | relative_url }}) |
 | 월말마다 매출을 정리한다 | [지난달 매출 요약 메일로 받기]({{ '/sales-monthly-report/' | relative_url }}) |
 
 코드를 고치는 것이 어렵다면 [코드 만들기]({{ '/generator/' | relative_url }})에 가게 이름과 정원을 넣어 보세요. 그대로 붙여 넣을 수 있는 코드가 나옵니다. 넣은 내용은 쓰고 있는 브라우저 밖으로 나가지 않습니다.
